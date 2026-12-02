@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tech News Daily - 2026年12月02日</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", sans-serif;
+      line-height: 1.7; color: #1a1a1a; background: #f5f7fa;
+      padding: 2rem 1rem;
+    }
+    .container { max-width: 860px; margin: 0 auto; }
+    header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white; padding: 2rem; border-radius: 12px; margin-bottom: 2rem;
+    }
+    header h1 { font-size: 1.8rem; margin-bottom: 0.5rem; }
+    header .meta { opacity: 0.9; font-size: 0.95rem; }
+    .category {
+      background: white; border-radius: 12px; padding: 1.5rem 2rem;
+      margin-bottom: 1.5rem; box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    .category h2 {
+      font-size: 1.3rem; color: #2c3e50; padding-bottom: 0.75rem;
+      border-bottom: 2px solid #edf2f7; margin-bottom: 1rem;
+      display: flex; align-items: center; gap: 0.75rem;
+    }
+    .count {
+      background: #667eea; color: white; font-size: 0.75rem;
+      padding: 0.2rem 0.6rem; border-radius: 999px; font-weight: normal;
+    }
+    .article { padding: 1rem 0; border-bottom: 1px solid #f0f0f0; }
+    .article:last-child { border-bottom: none; }
+    .article h3 { font-size: 1.05rem; margin-bottom: 0.4rem; }
+    .article h3 a { color: #2c5282; text-decoration: none; }
+    .article h3 a:hover { text-decoration: underline; }
+    .article .source { font-size: 0.85rem; color: #718096; margin-bottom: 0.5rem; }
+    .article .summary { font-size: 0.95rem; color: #4a5568; }
+    .ai-badge {
+      display: inline-block; background: #e6fffa; color: #234e52;
+      font-size: 0.7rem; padding: 0.1rem 0.4rem; border-radius: 4px;
+      margin-right: 0.4rem;
+    }
+    .translated-badge {
+      display: inline-block; background: #fef3c7; color: #78350f;
+      font-size: 0.7rem; padding: 0.1rem 0.4rem; border-radius: 4px;
+      margin-right: 0.4rem;
+    }
+    .original-title {
+      font-size: 0.8rem; color: #718096; margin-bottom: 0.3rem;
+      font-style: italic;
+    }
+    footer { text-align: center; padding: 2rem 0; color: #718096; font-size: 0.85rem; }
+    .filter-bar {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(245, 247, 250, 0.95); backdrop-filter: blur(8px);
+      padding: 1rem 0; margin: -1rem 0 1.5rem; border-bottom: 1px solid #e2e8f0;
+    }
+    .filter-search {
+      width: 100%; padding: 0.6rem 1rem; font-size: 0.95rem;
+      border: 1px solid #cbd5e0; border-radius: 8px; margin-bottom: 0.75rem;
+      background: white;
+    }
+    .filter-search:focus { outline: none; border-color: #667eea; }
+    .filter-buttons { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .filter-btn {
+      padding: 0.4rem 0.9rem; font-size: 0.85rem; cursor: pointer;
+      background: white; border: 1px solid #cbd5e0; border-radius: 999px;
+      color: #4a5568; display: inline-flex; align-items: center; gap: 0.4rem;
+      transition: all 0.15s;
+    }
+    .filter-btn:hover { border-color: #667eea; color: #667eea; }
+    .filter-btn.active {
+      background: #667eea; border-color: #667eea; color: white;
+    }
+    .filter-btn.active .count { background: rgba(255,255,255,0.3); }
+    .filter-btn .count {
+      background: #edf2f7; color: inherit; font-size: 0.7rem;
+      padding: 0.1rem 0.5rem; border-radius: 999px;
+    }
+    .no-results {
+      text-align: center; padding: 3rem 1rem; color: #718096;
+      background: white; border-radius: 12px;
+    }
+    .category.hidden, .article.hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>📰 Tech News Daily</h1>
+      <div class="meta">2026年12月02日 / 全22件</div>
+    </header>
+    <div class="filter-bar">
+      <input type="search" class="filter-search" id="searchInput" placeholder="🔍 タイトル・要約・配信元で検索...">
+      <div class="filter-buttons"><button class="filter-btn active" data-filter="all">すべて</button><button class="filter-btn" data-filter="ガジェット・一般テック">ガジェット・一般テック <span class="count">8</span></button><button class="filter-btn" data-filter="セキュリティ">セキュリティ <span class="count">8</span></button><button class="filter-btn" data-filter="Web開発・フロントエンド">Web開発・フロントエンド <span class="count">2</span></button><button class="filter-btn" data-filter=".NET・C#">.NET・C# <span class="count">3</span></button><button class="filter-btn" data-filter="AI・機械学習">AI・機械学習 <span class="count">1</span></button></div>
+    </div>
+    
+        <section class="category" data-category="ガジェット・一般テック">
+          <h2>ガジェット・一般テック <span class="count">8</span></h2>
+          <div class="articles">
+      <article class="article">
+        <h3><a href="https://arstechnica.com/science/2026/12/building-nanowires-that-conduct-better-as-they-get-thinner/" target="_blank" rel="noopener">Building nanowires that conduct better as they get thinner</a></h3>
+        
+        <div class="source">Ars Technica · 12/02 17:05</div>
+        <p class="summary">Wiring connections between transistors is a major bottleneck on chip performance.</p>
+      </article>
+
+      <article class="article">
+        <h3><a href="https://arstechnica.com/tech-policy/2026/12/amazon-to-pay-20m-to-settle-california-fight-over-hazardous-waste-dumping/" target="_blank" rel="noopener">Amazon agrees to stop dumping hazardous waste in California, pay $20M in fines</a></h3>
+        
+        <div class="source">Ars Technica · 12/02 16:32</div>
+        <p class="summary">State spent years digging through Amazon's trash to prevent pollution.</p>
+      </article>
+
+      <article class="article">
+        <h3><a href="https://www.bbc.co.uk/news/articles/ckjrej1x8zdno?at_medium=RSS&at_campaign=rss" target="_blank" rel="noopener">Republicans say Huang was evasive in testimony and had 'wilful blindness' in China spy scandal</a></h3>
+        
+        <div class="source">BBC Technology · 12/02 16:12</div>
+        <p class="summary">The Nvidia CEO was questioned by lawmakers for about 12 hours and is meeting with the House Intelligence panel on Wednesday.</p>
+      </article>
+
+      <article class="article">
+        <h3><a href="https://www.theverge.com/tech/1048699/instagram-unlabeled-ai-content-recommendations-blocked" target="_blank" rel="noopener">Instagram bans ‘unlabeled realistic AI content’ from recommendations</a></h3>
+        
+        <div class="source">The Verge · 12/02 16:00</div>
+        <p class="summary">Meta is introducing new rules to help Instagram and Facebook users avoid seeing AI fakes in their feed that haven't been clearly labeled. In new changes announced today, Meta says its expanding AI labeling requirements to include photorealistic images, alongside making "unlabeled realistic AI conten...</p>
+      </article>
+
+      <article class="article">
+        <h3><a href="https://www.theverge.com/gadgets/1048676/ipad-pro-air-mini-deal-sale-apple" target="_blank" rel="noopener">The latest iPads deals have erased their price increases</a></h3>
+        
+        <div class="source">The Verge · 12/02 15:55</div>
+        <p class="summary">Cyber Monday is a thing of the past, but some very good deals have stuck around. The latest 13-inch iPad Pro, the 11-inch iPad Air, and even the new eight-inch iPad Mini are selling at either their lowest prices yet, or the lowest we’ve seen them in months, following Apple’s late June price increase...</p>
+      </article>
+
+      <article class="article">
+        <h3><a href="https://www.theverge.com/tech/1048649/algoriddim-djay-pro-6-tracksense-ai" target="_blank" rel="noopener">Algoriddim djay Pro’s TrackSense takes the guesswork out of DJing</a></h3>
+        
+        <div class="source">The Verge · 12/02 15:40</div>
+        <p class="summary">Algoriddim's djay Pro 6 adds a host of new AI-powered features that can do everything, even basically DJ for you. TrackSense analyzes all your songs, whether they're stored locally or streamed from Apple Music or Spotify, and can identify individual musical phrases, verses, choruses, drops, and more...</p>
+      </article>
+
+      <article class="article">
+        <h3><a href="https://www.theverge.com/tech/1048679/epic-games-fortnite-linux-proton-anti-cheat" target="_blank" rel="noopener">Epic Games brings Fortnite to Linux, but not SteamOS</a></h3>
+        
+        <div class="source">The Verge · 12/02 15:38</div>
+        <p class="summary">After releasing a preview of its new Epic Games Launcher in October, the company announced today that the Windows version of Fortnite can now be installed and played on Linux using Valve's Proton compatibility later. Epic says that any Linux distro meeting the requirements it previously laid out wil...</p>
+      </article>
+
+      <article class="article">
+        <h3><a href="https://www.theverge.com/video/1048541/the-tech-that-defined-2026-according-to-verge-staff" target="_blank" rel="noopener">The tech that defined 2026, according to Verge Staff</a></h3>
+        
+        <div class="source">The Verge · 12/02 15:30</div>
+        <p class="summary">The end of year has arrived, and when we look back at 2026, there's plenty to remember. As The Verge's Hayden Field says in our video, this was the year of "actually doing something real." Between RAMageddon, agentic coding, self-driving cars, and possible AI chip espionage, the biggest news of the ...</p>
+      </article></div>
+        </section>
+
+        <section class="category" data-category="セキュリティ">
+          <h2>セキュリティ <span class="count">8</span></h2>
+          <div class="articles">
+      <article class="article">
+        <h3><a href="https://krebsonsecurity.com/2026/12/lawmakers-probe-data-security-at-id-verification-firms/" target="_blank" rel="noopener">Lawmakers Probe Data Security at ID Verification Firms</a></h3>
+        
+        <div class="source">Krebs on Security · 12/02 15:17</div>
+        <p class="summary">Lawmakers in the House and Senate are investigating the data security and privacy practices of leading ID verification companies, following the recent data breach at IDScan.net that exposed digital scans of more than 153 million drivers licenses from people in the United States and Canada. Meanwhile...</p>
+      </article>
+
+      <article class="article">
+        <h3><a href="https://www.schneier.com/blog/archives/2026/12/location-detection-using-quantum-mechanics.html" target="_blank" rel="noopener">Location Detection Using Quantum Mechanics</a></h3>
+        
+        <div class="source">Schneier on Security · 12/02 12:04</div>
+        <p class="summary">Totally impractical, but interesting: Here&#8217;s how that plays out for the new protocol. Imagine you get a call from someone claiming to be your bank, Shalm began, and you want to make sure that this isn&#8217;t a phishing scam. You and a trusted second party are the &#8220;verifiers,&#8221; wher...</p>
+      </article>
+
+      <article class="article">
+        <h3><a href="https://isc.sans.edu/diary/rss/33566" target="_blank" rel="noopener">ISC Stormcast For Wednesday, December 2nd, 2026 https://isc.sans.edu/podcastdetail/10200, (Wed, Dec 2nd)</a></h3>
+        
+        <div class="source">SANS Internet Storm Center · 12/02 02:00</div>
+        
+      </article>
+
+      <article class="article">
+        <h3><a href="https://www.jpcert.or.jp/wr/2026/wr261202.html#1" target="_blank" rel="noopener">Weekly Report: GeoServerに複数の脆弱性</a></h3>
+        
+        <div class="source">JPCERT/CC · 12/02 00:07</div>
+        <p class="summary">GeoServerに複数の脆弱性</p>
+      </article>
+
+      <article class="article">
+        <h3><a href="https://www.jpcert.or.jp/wr/2026/wr261202.html#2" target="_blank" rel="noopener">Weekly Report: Drupal coreに例外的状況に対する確認が不適切である脆弱性</a></h3>
+        
+        <div class="source">JPCERT/CC · 12/02 00:07</div>
+        <p class="summary">Drupal coreに例外的状況に対する確認が不適切である脆弱性</p>
+      </article>
+
+      <article class="article">
+        <h3><a href="https://www.jpcert.or.jp/wr/2026/wr261202.html#3" target="_blank" rel="noopener">Weekly Report: 複数のJenkinsプラグインに脆弱性</a></h3>
+        
+        <div class="source">JPCERT/CC · 12/02 00:07</div>
+        <p class="summary">複数のJenkinsプラグインに脆弱性</p>
+      </article>
+
+      <article class="article">
+        <h3><a href="https://www.jpcert.or.jp/wr/2026/wr261202.html#4" target="_blank" rel="noopener">Weekly Report: 複数のMozilla製品に脆弱性</a></h3>
+        
+        <div class="source">JPCERT/CC · 12/02 00:07</div>
+        <p class="summary">複数のMozilla製品に脆弱性</p>
+      </article>
+
+      <article class="article">
+        <h3><a href="https://www.jpcert.or.jp/wr/2026/wr261202.html#5" target="_blank" rel="noopener">Weekly Report: Apache Tomcatに複数の脆弱性</a></h3>
+        
+        <div class="source">JPCERT/CC · 12/02 00:07</div>
+        <p class="summary">Apache Tomcatに複数の脆弱性</p>
+      </article></div>
+        </section>
+
+        <section class="category" data-category="Web開発・フロントエンド">
+          <h2>Web開発・フロントエンド <span class="count">2</span></h2>
+          <div class="articles">
+      <article class="article">
+        <h3><a href="https://css-tricks.com/expanded-font-fallbacks/" target="_blank" rel="noopener">Expanded Font Fallbacks</a></h3>
+        
+        <div class="source">CSS-Tricks · 12/02 15:03</div>
+        <p class="summary">I&#8217;m replacing the heading font in a project with a new variable file. Easy enough to register the new font with @font-face right? @font-face { font-family: "NewFont"; src: url("./fonts/NewFont-Variable.woff2") format("woff2"); font-display: swap; font-weight: 200 700; } It&#8217;s declared on ...</p>
+      </article>
+
+      <article class="article">
+        <h3><a href="https://css-tricks.com/almanac/functions/a/alpha/" target="_blank" rel="noopener">alpha()</a></h3>
+        
+        <div class="source">CSS-Tricks · 12/01 17:39</div>
+        <p class="summary">The CSS alpha() function takes a relative color and adds transparency to it. alpha() originally handwritten and published with love on CSS-Tricks. You should really get the newsletter as well.</p>
+      </article></div>
+        </section>
+
+        <section class="category" data-category=".NET・C#">
+          <h2>.NET・C# <span class="count">3</span></h2>
+          <div class="articles">
+      <article class="article">
+        <h3><a href="https://devblogs.microsoft.com/visualstudio/customize-visual-studio-with-our-latest-settings-updates/" target="_blank" rel="noopener">Customize Visual Studio with our latest settings updates!</a></h3>
+        
+        <div class="source">Visual Studio Blog · 12/02 13:00</div>
+        <p class="summary">With Visual Studio 2026, we introduced a new settings experience that made it easier to find, understand, and change your settings, all within a more consistent and unified experience. Since then, we’ve continued building on it, and we’re excited to share some of the biggest customization updates ye...</p>
+      </article>
+
+      <article class="article">
+        <h3><a href="https://devblogs.microsoft.com/dotnet/build-a-decisionpowered-dotnet-agent-with-microsoft-agent-framework-and-microsoft-foundry/" target="_blank" rel="noopener">Build a .NET decision agent with Microsoft Agent Framework and Foundry</a></h3>
+        
+        <div class="source">.NET Blog · 12/01 18:00</div>
+        <p class="summary">Build a .NET agent that uses Microsoft-Decision-1.1 to classify support tickets, return typed results, and run in Microsoft Foundry Hosted Agents without a conversational model. The post Build a .NET decision agent with Microsoft Agent Framework and Foundry appeared first on .NET Blog.</p>
+      </article>
+
+      <article class="article">
+        <h3><a href="https://devblogs.microsoft.com/dotnet/build-a-decisionpowered-dotnet-agent-with-microsoft-agent-framework-and-microsoft-foundry/" target="_blank" rel="noopener">Build a .NET decision agent with Microsoft Agent Framework and Foundry</a></h3>
+        
+        <div class="source">ASP.NET Blog · 12/01 18:00</div>
+        <p class="summary">Build a .NET agent that uses Microsoft-Decision-1.1 to classify support tickets, return typed results, and run in Microsoft Foundry Hosted Agents without a conversational model. The post Build a .NET decision agent with Microsoft Agent Framework and Foundry appeared first on .NET Blog.</p>
+      </article></div>
+        </section>
+
+        <section class="category" data-category="AI・機械学習">
+          <h2>AI・機械学習 <span class="count">1</span></h2>
+          <div class="articles">
+      <article class="article">
+        <h3><a href="https://openai.com/index/bringing-dots-to-more-people-in-chatgpt" target="_blank" rel="noopener">Bringing dots to more people in ChatGPT</a></h3>
+        
+        <div class="source">OpenAI Blog · 12/02 00:00</div>
+        <p class="summary">Dots are now available with ChatGPT Plus worldwide. Get a proactive assistant that handles everyday tasks, works across your apps, and helps at home and at work.</p>
+      </article></div>
+        </section>
+    <div class="no-results" id="noResults" style="display:none;">該当する記事がありません</div>
+    <footer>Powered by GitHub Actions + Claude API</footer>
+  </div>
+  <script>
+    (function() {
+      const searchInput = document.getElementById('searchInput');
+      const noResults = document.getElementById('noResults');
+      const buttons = document.querySelectorAll('.filter-btn');
+      const categories = document.querySelectorAll('.category');
+      let activeFilter = 'all';
+
+      function applyFilter() {
+        const keyword = searchInput.value.trim().toLowerCase();
+        let visibleCount = 0;
+
+        categories.forEach(cat => {
+          const catName = cat.dataset.category;
+          const catMatch = activeFilter === 'all' || activeFilter === catName;
+          let catVisible = 0;
+
+          cat.querySelectorAll('.article').forEach(art => {
+            const text = art.textContent.toLowerCase();
+            const kwMatch = !keyword || text.includes(keyword);
+            const show = catMatch && kwMatch;
+            art.classList.toggle('hidden', !show);
+            if (show) catVisible++;
+          });
+
+          cat.classList.toggle('hidden', catVisible === 0);
+          visibleCount += catVisible;
+        });
+
+        noResults.style.display = visibleCount === 0 ? 'block' : 'none';
+      }
+
+      buttons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          buttons.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeFilter = btn.dataset.filter;
+          applyFilter();
+        });
+      });
+
+      searchInput.addEventListener('input', applyFilter);
+    })();
+  </script>
+</body>
+</html>
