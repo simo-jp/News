@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tech News Daily - 2026年12月03日</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", sans-serif;
+      line-height: 1.7; color: #1a1a1a; background: #f5f7fa;
+      padding: 2rem 1rem;
+    }
+    .container { max-width: 860px; margin: 0 auto; }
+    header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white; padding: 2rem; border-radius: 12px; margin-bottom: 2rem;
+    }
+    header h1 { font-size: 1.8rem; margin-bottom: 0.5rem; }
+    header .meta { opacity: 0.9; font-size: 0.95rem; }
+    .category {
+      background: white; border-radius: 12px; padding: 1.5rem 2rem;
+      margin-bottom: 1.5rem; box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    .category h2 {
+      font-size: 1.3rem; color: #2c3e50; padding-bottom: 0.75rem;
+      border-bottom: 2px solid #edf2f7; margin-bottom: 1rem;
+      display: flex; align-items: center; gap: 0.75rem;
+    }
+    .count {
+      background: #667eea; color: white; font-size: 0.75rem;
+      padding: 0.2rem 0.6rem; border-radius: 999px; font-weight: normal;
+    }
+    .article { padding: 1rem 0; border-bottom: 1px solid #f0f0f0; }
+    .article:last-child { border-bottom: none; }
+    .article h3 { font-size: 1.05rem; margin-bottom: 0.4rem; }
+    .article h3 a { color: #2c5282; text-decoration: none; }
+    .article h3 a:hover { text-decoration: underline; }
+    .article .source { font-size: 0.85rem; color: #718096; margin-bottom: 0.5rem; }
+    .article .summary { font-size: 0.95rem; color: #4a5568; }
+    .ai-badge {
+      display: inline-block; background: #e6fffa; color: #234e52;
+      font-size: 0.7rem; padding: 0.1rem 0.4rem; border-radius: 4px;
+      margin-right: 0.4rem;
+    }
+    .translated-badge {
+      display: inline-block; background: #fef3c7; color: #78350f;
+      font-size: 0.7rem; padding: 0.1rem 0.4rem; border-radius: 4px;
+      margin-right: 0.4rem;
+    }
+    .original-title {
+      font-size: 0.8rem; color: #718096; margin-bottom: 0.3rem;
+      font-style: italic;
+    }
+    footer { text-align: center; padding: 2rem 0; color: #718096; font-size: 0.85rem; }
+    .filter-bar {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(245, 247, 250, 0.95); backdrop-filter: blur(8px);
+      padding: 1rem 0; margin: -1rem 0 1.5rem; border-bottom: 1px solid #e2e8f0;
+    }
+    .filter-search {
+      width: 100%; padding: 0.6rem 1rem; font-size: 0.95rem;
+      border: 1px solid #cbd5e0; border-radius: 8px; margin-bottom: 0.75rem;
+      background: white;
+    }
+    .filter-search:focus { outline: none; border-color: #667eea; }
+    .filter-buttons { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .filter-btn {
+      padding: 0.4rem 0.9rem; font-size: 0.85rem; cursor: pointer;
+      background: white; border: 1px solid #cbd5e0; border-radius: 999px;
+      color: #4a5568; display: inline-flex; align-items: center; gap: 0.4rem;
+      transition: all 0.15s;
+    }
+    .filter-btn:hover { border-color: #667eea; color: #667eea; }
+    .filter-btn.active {
+      background: #667eea; border-color: #667eea; color: white;
+    }
+    .filter-btn.active .count { background: rgba(255,255,255,0.3); }
+    .filter-btn .count {
+      background: #edf2f7; color: inherit; font-size: 0.7rem;
+      padding: 0.1rem 0.5rem; border-radius: 999px;
+    }
+    .no-results {
+      text-align: center; padding: 3rem 1rem; color: #718096;
+      background: white; border-radius: 12px;
+    }
+    .category.hidden, .article.hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>📰 Tech News Daily</h1>
+      <div class="meta">2026年12月03日 / 全22件</div>
+    </header>
+    <div class="filter-bar">
+      <input type="search" class="filter-search" id="searchInput" placeholder="🔍 タイトル・要約・配信元で検索...">
+      <div class="filter-buttons"><button class="filter-btn active" data-filter="all">すべて</button><button class="filter-btn" data-filter="ガジェット・一般テック">ガジェット・一般テック <span class="count">8</span></button><button class="filter-btn" data-filter=".NET・C#">.NET・C# <span class="count">1</span></button><button class="filter-btn" data-filter="AI・機械学習">AI・機械学習 <span class="count">7</span></button><button class="filter-btn" data-filter="セキュリティ">セキュリティ <span class="count">5</span></button><button class="filter-btn" data-filter="Web開発・フロントエンド">Web開発・フロントエンド <span class="count">1</span></button></div>
+    </div>
+    
+        <section class="category" data-category="ガジェット・一般テック">
+          <h2>ガジェット・一般テック <span class="count">8</span></h2>
+          <div class="articles">
+      <article class="article">
+        <h3><a href="https://www.bbc.co.uk/news/articles/cmrrgn7k29wdo?at_medium=RSS&at_campaign=rss" target="_blank" rel="noopener">Jensen Huang says AI chips were smuggled into China in bruising Senate hearing</a></h3>
+        
+        <div class="source">BBC Technology · 12/03 21:15</div>
+        <p class="summary">The Nvidia boss faces an intense grilling from US lawmakers over AI chip smuggling, his extramarital affair with an alleged Chinese spy, and national security concerns.</p>
+      </article>
+
+      <article class="article">
+        <h3><a href="https://arstechnica.com/science/2026/12/two-intact-royal-tombs-discovered-in-guatemalan-jungle/" target="_blank" rel="noopener">Two intact royal tombs discovered in Guatemalan jungle</a></h3>
+        
+        <div class="source">Ars Technica · 12/03 20:35</div>
+        <p class="summary">The find could help resolve a longstanding debate about a crucial period in Maya history.</p>
+      </article>
+
+      <article class="article">
+        <h3><a href="https://www.theverge.com/ai-artificial-intelligence/1049817/openai-chatgpt-human-rights-complaint-climate" target="_blank" rel="noopener">OpenAI slapped with a human rights complaint over its climate pollution</a></h3>
+        
+        <div class="source">The Verge · 12/03 20:22</div>
+        <p class="summary">OpenAI is failing to prevent "human rights harms" brought on by the effects of energy-hungry AI data centers on climate change, a new complaint filed with the United Nations Human Rights Council alleges. The complaint makes the case that OpenAI is "failing to take adequate action to prevent or mitig...</p>
+      </article>
+
+      <article class="article">
+        <h3><a href="https://arstechnica.com/space/2026/12/the-apollo-11-memorabilia-hiding-in-rocky-for-50-years/" target="_blank" rel="noopener">The Apollo 11 memorabilia hiding in Rocky for 50 years</a></h3>
+        
+        <div class="source">Ars Technica · 12/03 20:22</div>
+        <p class="summary">Happy Rocky Day!</p>
+      </article>
+
+      <article class="article">
+        <h3><a href="https://www.theverge.com/gadgets/1049862/sony-playstation-5-refurbished-preorders" target="_blank" rel="noopener">Sony is offering preorders for refurbished PS5s — this is where we’re at</a></h3>
+        
+        <div class="source">The Verge · 12/03 20:13</div>
+        <p class="summary">If you’ve been scrambling to buy a PlayStation 5 to gift for the holidays, or just to give yourself to play Grand Theft Auto VI, you know how difficult it’s been to find one. Third-party sellers are happy to gouge the price, but an opportunity to get one while also saving some money? I must [&#8230;...</p>
+      </article>
+
+      <article class="article">
+        <h3><a href="https://arstechnica.com/gadgets/2026/12/first-major-googlebook-update-improves-virtual-desktops-file-management-and-more/" target="_blank" rel="noopener">Google gives Googlebook OS some much-needed attention in big December update</a></h3>
+        
+        <div class="source">Ars Technica · 12/03 20:01</div>
+        <p class="summary">Google is addressing several notable pain points in its new laptop OS.</p>
+      </article>
+
+      <article class="article">
+        <h3><a href="https://arstechnica.com/gadgets/2026/12/ukraines-robot-missions-and-russian-war-casualties-both-reach-record-highs/" target="_blank" rel="noopener">Ukraine’s robot missions and Russian war casualties both reach record highs</a></h3>
+        
+        <div class="source">Ars Technica · 12/03 19:50</div>
+        <p class="summary">Ukraine quadruples-down on robots as Russia commits more human soldiers.</p>
+      </article>
+
+      <article class="article">
+        <h3><a href="https://arstechnica.com/security/2026/12/nsa-advises-immediate-transition-to-quantum-safe-crypto-what-you-should-know/" target="_blank" rel="noopener">NSA advises immediate transition to quantum-safe crypto. What you should know.</a></h3>
+        
+        <div class="source">Ars Technica · 12/03 19:28</div>
+        <p class="summary">Something is definitely afoot, but the NSA's vagueness makes it hard to know what.</p>
+      </article></div>
+        </section>
+
+        <section class="category" data-category=".NET・C#">
+          <h2>.NET・C# <span class="count">1</span></h2>
+          <div class="articles">
+      <article class="article">
+        <h3><a href="https://devblogs.microsoft.com/visualstudio/make-your-next-learning-decision-count-with-pluralsight/" target="_blank" rel="noopener">Make your next learning decision count with Pluralsight</a></h3>
+        
+        <div class="source">Visual Studio Blog · 12/03 20:00</div>
+        <p class="summary">Last week, at VSLive! in Orlando, I spoke with dozens of Visual Studio subscribers who are working to more effectively position themselves and their learning investments in the midst of a rapidly changing industry. I heard one thing that particularly stood out while I was there: Prioritizing which s...</p>
+      </article></div>
+        </section>
+
+        <section class="category" data-category="AI・機械学習">
+          <h2>AI・機械学習 <span class="count">7</span></h2>
+          <div class="articles">
+      <article class="article">
+        <h3><a href="https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/" target="_blank" rel="noopener">Introducing mid-conversation instructions in the Gemini API</a></h3>
+        
+        <div class="source">Google AI Blog · 12/03 18:00</div>
+        <p class="summary">Mid-conversation instruction and tool changes preview</p>
+      </article>
+
+      <article class="article">
+        <h3><a href="https://blog.google/innovation-and-ai/products/gemini-app/holiday-trends-tips-prompts-2026/" target="_blank" rel="noopener">3 Gemini holiday trends — and prompts to try</a></h3>
+        
+        <div class="source">Google AI Blog · 12/03 14:00</div>
+        <p class="summary">Three angled card overlays side-by-side: wrapped holiday presents under a tree on the left, a person taking a photo of cooking ingredients with a smartphone in the center, and a view of a city from an airplane window with a text prompt on the right.</p>
+      </article>
+
+      <article class="article">
+        <h3><a href="https://openai.com/business/customer-stories/intuit" target="_blank" rel="noopener">Intuit and OpenAI build NightFalcon to secure complex workflows</a></h3>
+        
+        <div class="source">OpenAI Blog · 12/03 14:00</div>
+        <p class="summary">NightFalcon combines Intuit’s business context with OpenAI’s cyber capabilities to automate investigations and guide remediation.</p>
+      </article>
+
+      <article class="article">
+        <h3><a href="https://www.technologyreview.com/2026/12/03/1148873/rethinking-governance-for-ai-at-scale/" target="_blank" rel="noopener">Rethinking governance for AI at scale</a></h3>
+        
+        <div class="source">MIT Technology Review - AI · 12/03 14:00</div>
+        <p class="summary">The golden rule of good design is: The most sophisticated solutions are almost invisible. A well-designed transit system gets riders where they need to go without asking them to decipher cryptic signage. A thoughtfully designed machine displays operational controls where users intuitively expect to ...</p>
+      </article>
+
+      <article class="article">
+        <h3><a href="https://www.technologyreview.com/2026/12/03/1148908/building-for-two-complementary-modes-of-ai-work/" target="_blank" rel="noopener">Building for two complementary modes of AI work</a></h3>
+        
+        <div class="source">MIT Technology Review - AI · 12/03 14:00</div>
+        <p class="summary">To decide how much authority to grant an AI system, first ask whether having a human in the loop would actually improve the outcome. With Gartner predicting that AI will resolve 80% of common customer service issues by 2029, more companies are weighing where to draw the line between AI assistance an...</p>
+      </article>
+
+      <article class="article">
+        <h3><a href="https://openai.com/index/how-we-measure-alignment" target="_blank" rel="noopener">How we measure alignment</a></h3>
+        
+        <div class="source">OpenAI Blog · 12/03 12:00</div>
+        <p class="summary">We measure alignment through static evals, monitoring during training and deployment, and adversarial auditing. We explain what each approach can reveal and where it falls short.</p>
+      </article>
+
+      <article class="article">
+        <h3><a href="https://openai.com/business/customer-stories/pillsbury" target="_blank" rel="noopener">Pillsbury is rethinking access to its collective legal knowledge</a></h3>
+        
+        <div class="source">OpenAI Blog · 12/03 08:00</div>
+        <p class="summary">Chief AI Officer Oz Benamram explains how AI could help lawyers draw on the firm’s prior work while keeping legal judgment in their hands.</p>
+      </article></div>
+        </section>
+
+        <section class="category" data-category="セキュリティ">
+          <h2>セキュリティ <span class="count">5</span></h2>
+          <div class="articles">
+      <article class="article">
+        <h3><a href="https://isc.sans.edu/diary/rss/33568" target="_blank" rel="noopener">&#x3f;Yes&#x21;&#x3f;: A Look, a Nod, and a Nudge to Dig Deeper, (Thu, Dec 3rd)</a></h3>
+        
+        <div class="source">SANS Internet Storm Center · 12/03 16:26</div>
+        <p class="summary">The first time I met Dr. Ullrich was on a call about an internship with the Internet Storm Center. I already knew the ISC through its many publications, skilled handlers, and daily Stormcast. It was my first time diving deeply into honeypot data and exploring many services that the ISC provides.&#xd...</p>
+      </article>
+
+      <article class="article">
+        <h3><a href="https://www.schneier.com/blog/archives/2026/12/nsa-urging-transition-to-post-quantum-cryptography.html" target="_blank" rel="noopener">NSA Urging Rapid Transition to Post-Quantum Cryptography</a></h3>
+        
+        <div class="source">Schneier on Security · 12/03 12:25</div>
+        <p class="summary">The NSA just published a press release&#8212;&#8221;NSA Advises Immediate Transition to Post-Quantum Cryptography to Protect National Security Systems&#8221;: Frontier SI companies have engaged with the U.S. government to responsibly disclose recent discoveries that impact the security of some crypt...</p>
+      </article>
+
+      <article class="article">
+        <h3><a href="https://www.schneier.com/blog/archives/2026/12/uk-forced-to-admit-it-served-apple-with-a-secret-decryption-order.html" target="_blank" rel="noopener">UK Forced to Admit it Served Apple with a Secret Decryption Order</a></h3>
+        
+        <div class="source">Schneier on Security · 12/03 12:07</div>
+        <p class="summary">We all kind of knew this, but the UK government has been forced to admit it: Up until today, the UK government&#8217;s position has essentially been that it would neither confirm nor deny whether it issued Apple with a Technical Capability Notice (TCN). These are secret orders issued under Section 2...</p>
+      </article>
+
+      <article class="article">
+        <h3><a href="https://isc.sans.edu/diary/rss/33546" target="_blank" rel="noopener">&#x5b;Guest Diary&#x5d; Shell probes exposed a potential honeypot fingerprint, (Thu, Dec 3rd)</a></h3>
+        
+        <div class="source">SANS Internet Storm Center · 12/03 03:17</div>
+        <p class="summary">&&#x23&#x3b;x26&#x3b;&#x23&#x3b;x5b&#x3b;This is a Guest Diary by Trevor Renner, an ISC intern as part of the SANS.edu Bachelor&&#x23&#x3b;x26&#x3b;&#x23&#x3b;39&#x3b;s Degree in Applied Cybersecurity (BACS) program &&#x23&#x3b;x26&#x3b;&#x23&#x3b;x5b&#x3b;1&#x5d;.&#xd;</p>
+      </article>
+
+      <article class="article">
+        <h3><a href="https://isc.sans.edu/diary/rss/33572" target="_blank" rel="noopener">ISC Stormcast For Thursday, December 3rd, 2026 https://isc.sans.edu/podcastdetail/10202, (Thu, Dec 3rd)</a></h3>
+        
+        <div class="source">SANS Internet Storm Center · 12/03 02:00</div>
+        
+      </article></div>
+        </section>
+
+        <section class="category" data-category="Web開発・フロントエンド">
+          <h2>Web開発・フロントエンド <span class="count">1</span></h2>
+          <div class="articles">
+      <article class="article">
+        <h3><a href="https://css-tricks.com/almanac/functions/t/translate3d/" target="_blank" rel="noopener">translate3d()</a></h3>
+        
+        <div class="source">CSS-Tricks · 12/03 16:26</div>
+        <p class="summary">The translate3d() transform function moves an element in a three-dimensional space along the x, y, and z axes. translate3d() originally handwritten and published with love on CSS-Tricks. You should really get the newsletter as well.</p>
+      </article></div>
+        </section>
+    <div class="no-results" id="noResults" style="display:none;">該当する記事がありません</div>
+    <footer>Powered by GitHub Actions + Claude API</footer>
+  </div>
+  <script>
+    (function() {
+      const searchInput = document.getElementById('searchInput');
+      const noResults = document.getElementById('noResults');
+      const buttons = document.querySelectorAll('.filter-btn');
+      const categories = document.querySelectorAll('.category');
+      let activeFilter = 'all';
+
+      function applyFilter() {
+        const keyword = searchInput.value.trim().toLowerCase();
+        let visibleCount = 0;
+
+        categories.forEach(cat => {
+          const catName = cat.dataset.category;
+          const catMatch = activeFilter === 'all' || activeFilter === catName;
+          let catVisible = 0;
+
+          cat.querySelectorAll('.article').forEach(art => {
+            const text = art.textContent.toLowerCase();
+            const kwMatch = !keyword || text.includes(keyword);
+            const show = catMatch && kwMatch;
+            art.classList.toggle('hidden', !show);
+            if (show) catVisible++;
+          });
+
+          cat.classList.toggle('hidden', catVisible === 0);
+          visibleCount += catVisible;
+        });
+
+        noResults.style.display = visibleCount === 0 ? 'block' : 'none';
+      }
+
+      buttons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          buttons.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeFilter = btn.dataset.filter;
+          applyFilter();
+        });
+      });
+
+      searchInput.addEventListener('input', applyFilter);
+    })();
+  </script>
+</body>
+</html>
