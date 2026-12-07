@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tech News Daily - 2026年12月07日</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", sans-serif;
+      line-height: 1.7; color: #1a1a1a; background: #f5f7fa;
+      padding: 2rem 1rem;
+    }
+    .container { max-width: 860px; margin: 0 auto; }
+    header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white; padding: 2rem; border-radius: 12px; margin-bottom: 2rem;
+    }
+    header h1 { font-size: 1.8rem; margin-bottom: 0.5rem; }
+    header .meta { opacity: 0.9; font-size: 0.95rem; }
+    .category {
+      background: white; border-radius: 12px; padding: 1.5rem 2rem;
+      margin-bottom: 1.5rem; box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    .category h2 {
+      font-size: 1.3rem; color: #2c3e50; padding-bottom: 0.75rem;
+      border-bottom: 2px solid #edf2f7; margin-bottom: 1rem;
+      display: flex; align-items: center; gap: 0.75rem;
+    }
+    .count {
+      background: #667eea; color: white; font-size: 0.75rem;
+      padding: 0.2rem 0.6rem; border-radius: 999px; font-weight: normal;
+    }
+    .article { padding: 1rem 0; border-bottom: 1px solid #f0f0f0; }
+    .article:last-child { border-bottom: none; }
+    .article h3 { font-size: 1.05rem; margin-bottom: 0.4rem; }
+    .article h3 a { color: #2c5282; text-decoration: none; }
+    .article h3 a:hover { text-decoration: underline; }
+    .article .source { font-size: 0.85rem; color: #718096; margin-bottom: 0.5rem; }
+    .article .summary { font-size: 0.95rem; color: #4a5568; }
+    .ai-badge {
+      display: inline-block; background: #e6fffa; color: #234e52;
+      font-size: 0.7rem; padding: 0.1rem 0.4rem; border-radius: 4px;
+      margin-right: 0.4rem;
+    }
+    .translated-badge {
+      display: inline-block; background: #fef3c7; color: #78350f;
+      font-size: 0.7rem; padding: 0.1rem 0.4rem; border-radius: 4px;
+      margin-right: 0.4rem;
+    }
+    .original-title {
+      font-size: 0.8rem; color: #718096; margin-bottom: 0.3rem;
+      font-style: italic;
+    }
+    footer { text-align: center; padding: 2rem 0; color: #718096; font-size: 0.85rem; }
+    .filter-bar {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(245, 247, 250, 0.95); backdrop-filter: blur(8px);
+      padding: 1rem 0; margin: -1rem 0 1.5rem; border-bottom: 1px solid #e2e8f0;
+    }
+    .filter-search {
+      width: 100%; padding: 0.6rem 1rem; font-size: 0.95rem;
+      border: 1px solid #cbd5e0; border-radius: 8px; margin-bottom: 0.75rem;
+      background: white;
+    }
+    .filter-search:focus { outline: none; border-color: #667eea; }
+    .filter-buttons { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .filter-btn {
+      padding: 0.4rem 0.9rem; font-size: 0.85rem; cursor: pointer;
+      background: white; border: 1px solid #cbd5e0; border-radius: 999px;
+      color: #4a5568; display: inline-flex; align-items: center; gap: 0.4rem;
+      transition: all 0.15s;
+    }
+    .filter-btn:hover { border-color: #667eea; color: #667eea; }
+    .filter-btn.active {
+      background: #667eea; border-color: #667eea; color: white;
+    }
+    .filter-btn.active .count { background: rgba(255,255,255,0.3); }
+    .filter-btn .count {
+      background: #edf2f7; color: inherit; font-size: 0.7rem;
+      padding: 0.1rem 0.5rem; border-radius: 999px;
+    }
+    .no-results {
+      text-align: center; padding: 3rem 1rem; color: #718096;
+      background: white; border-radius: 12px;
+    }
+    .category.hidden, .article.hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>📰 Tech News Daily</h1>
+      <div class="meta">2026年12月07日 / 全10件</div>
+    </header>
+    <div class="filter-bar">
+      <input type="search" class="filter-search" id="searchInput" placeholder="🔍 タイトル・要約・配信元で検索...">
+      <div class="filter-buttons"><button class="filter-btn active" data-filter="all">すべて</button><button class="filter-btn" data-filter="セキュリティ">セキュリティ <span class="count">2</span></button><button class="filter-btn" data-filter="ガジェット・一般テック">ガジェット・一般テック <span class="count">8</span></button></div>
+    </div>
+    
+        <section class="category" data-category="セキュリティ">
+          <h2>セキュリティ <span class="count">2</span></h2>
+          <div class="articles">
+      <article class="article">
+        <h3><a href="https://isc.sans.edu/diary/rss/33580" target="_blank" rel="noopener">ISC Stormcast For Monday, December 7th, 2026 https://isc.sans.edu/podcastdetail/10206, (Mon, Dec 7th)</a></h3>
+        
+        <div class="source">SANS Internet Storm Center · 12/07 02:15</div>
+        
+      </article>
+
+      <article class="article">
+        <h3><a href="https://isc.sans.edu/diary/rss/33578" target="_blank" rel="noopener">Wireshark 5.0.0 Released, (Sun, Dec 6th)</a></h3>
+        
+        <div class="source">SANS Internet Storm Center · 12/06 21:21</div>
+        <p class="summary">A new major Wireshark version was released: version 5.&#xd;</p>
+      </article></div>
+        </section>
+
+        <section class="category" data-category="ガジェット・一般テック">
+          <h2>ガジェット・一般テック <span class="count">8</span></h2>
+          <div class="articles">
+      <article class="article">
+        <h3><a href="https://www.itmedia.co.jp/news/article/2612/07/2000003763/" target="_blank" rel="noopener">松井証券、楽天証券からの月間国内株移管額が6倍近くに　8割弱が漏えい発表以降に集中</a></h3>
+        
+        <div class="source">ITmedia NEWS · 12/07 02:05</div>
+        <p class="summary">松井証券は12月4日、楽天証券からの11月の国内株移管額が、1?11月の単月平均の6倍弱に上っていると、ITmedia NEWSの取材に対し明らかにした。</p>
+      </article>
+
+      <article class="article">
+        <h3><a href="https://www.itmedia.co.jp/news/article/2612/07/2000003764/" target="_blank" rel="noopener">ダークウェブ上に「楽天会員情報」流出か　メアドや氏名…トクリュウや詐欺に悪用の懸念</a></h3>
+        
+        <div class="source">ITmedia NEWS · 12/07 01:56</div>
+        <p class="summary">楽天証券の情報漏洩が問題視されている。年収や資産保有額などが流出したことで、別の犯罪被害を誘発する恐れがあるからだ。パスワードなどの情報を狙った詐欺行為の増加に発展することも懸念される。</p>
+      </article>
+
+      <article class="article">
+        <h3><a href="https://www.itmedia.co.jp/news/article/2612/07/2000003761/" target="_blank" rel="noopener">家事代行のベアーズ、基幹システムに不正アクセス　18万人超の個人情報漏えい　口座や鍵管理情報も</a></h3>
+        
+        <div class="source">ITmedia NEWS · 12/07 01:26</div>
+        <p class="summary">漏えいした情報は氏名、住所、電話番号、メールアドレス、生年月日、口座情報、鍵管理情報、同社スタッフ用ログイン情報。</p>
+      </article>
+
+      <article class="article">
+        <h3><a href="https://www.theverge.com/policy/1051105/trump-tiktok-settlement-fund-dc-makeover" target="_blank" rel="noopener">Trump reportedly used TikTok settlement to fund DC arch and ballroom projects</a></h3>
+        
+        <div class="source">The Verge · 12/07 01:05</div>
+        <p class="summary">The New York Times is reporting that the Trump administration used $300 million from the TikTok settlement to fund its dramatic remaking of DC, including the stalled arch project and the White House ballroom. The Times notes that these sorts of settlements are normally either deposited into the US T...</p>
+      </article>
+
+      <article class="article">
+        <h3><a href="https://www.bbc.co.uk/news/articles/c54gn3mwgx8no?at_medium=RSS&at_campaign=rss" target="_blank" rel="noopener">India's chipmaking ambitions are taking off, but the real challenge is ahead</a></h3>
+        
+        <div class="source">BBC Technology · 12/07 00:28</div>
+        <p class="summary">Despite a government push, catching up with Taiwan or South Korea will take time, say experts.</p>
+      </article>
+
+      <article class="article">
+        <h3><a href="https://www.itmedia.co.jp/news/article/2612/07/2000003755/" target="_blank" rel="noopener">GoogleとMozilla、WebブラウザのPQC対応を加速　　Chromeは2027年3月に一部従来暗号の認証局を信頼対象外に</a></h3>
+        
+        <div class="source">ITmedia NEWS · 12/06 22:56</div>
+        <p class="summary">GoogleとMozillaは、AIによる暗号解析研究の進展を受け、Webブラウザ「Chrome」と「Firefox」の耐量子暗号（PQC）への移行を加速する方針を発表した。Googleは2027年3月15日以降、暗号規格「P-256」を使う認証局（CA）の証明書をChromeで信頼しない方針で、両社とも新証明書「MTC」の導入を進める。</p>
+      </article>
+
+      <article class="article">
+        <h3><a href="https://www.itmedia.co.jp/news/article/2612/07/2000003751/" target="_blank" rel="noopener">SaaS統合管理「ジョーシス」に不正アクセス　利用企業のアクセスキー窃取のおそれ　発覚まで2日半</a></h3>
+        
+        <div class="source">ITmedia NEWS · 12/06 20:00</div>
+        <p class="summary">Josysは、企業が利用する複数のクラウドサービス（SaaS）を一元管理するサービス。2026年6月時点で1000以上の組織が利用しているという。</p>
+      </article>
+
+      <article class="article">
+        <h3><a href="https://www.itmedia.co.jp/news/article/2612/07/2000003750/" target="_blank" rel="noopener">「Yahoo!メール」件名など誤って外部送信　「Yahoo! JAPAN」含む9アプリ、電話番号含むトークンを最長7年にわたり送信</a></h3>
+        
+        <div class="source">ITmedia NEWS · 12/06 20:00</div>
+        <p class="summary">トークン情報が外部送信されていたのは、「Yahoo! JAPAN」「Yahoo!天気」「Yahoo!ニュース」「Yahoo!フリマ」など。ユーザーのメールアドレス、電話番号などが、外部の広告効果測定サービスに送信されていた。</p>
+      </article></div>
+        </section>
+    <div class="no-results" id="noResults" style="display:none;">該当する記事がありません</div>
+    <footer>Powered by GitHub Actions + Claude API</footer>
+  </div>
+  <script>
+    (function() {
+      const searchInput = document.getElementById('searchInput');
+      const noResults = document.getElementById('noResults');
+      const buttons = document.querySelectorAll('.filter-btn');
+      const categories = document.querySelectorAll('.category');
+      let activeFilter = 'all';
+
+      function applyFilter() {
+        const keyword = searchInput.value.trim().toLowerCase();
+        let visibleCount = 0;
+
+        categories.forEach(cat => {
+          const catName = cat.dataset.category;
+          const catMatch = activeFilter === 'all' || activeFilter === catName;
+          let catVisible = 0;
+
+          cat.querySelectorAll('.article').forEach(art => {
+            const text = art.textContent.toLowerCase();
+            const kwMatch = !keyword || text.includes(keyword);
+            const show = catMatch && kwMatch;
+            art.classList.toggle('hidden', !show);
+            if (show) catVisible++;
+          });
+
+          cat.classList.toggle('hidden', catVisible === 0);
+          visibleCount += catVisible;
+        });
+
+        noResults.style.display = visibleCount === 0 ? 'block' : 'none';
+      }
+
+      buttons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          buttons.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeFilter = btn.dataset.filter;
+          applyFilter();
+        });
+      });
+
+      searchInput.addEventListener('input', applyFilter);
+    })();
+  </script>
+</body>
+</html>
