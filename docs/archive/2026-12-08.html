@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tech News Daily - 2026年12月08日</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", sans-serif;
+      line-height: 1.7; color: #1a1a1a; background: #f5f7fa;
+      padding: 2rem 1rem;
+    }
+    .container { max-width: 860px; margin: 0 auto; }
+    header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white; padding: 2rem; border-radius: 12px; margin-bottom: 2rem;
+    }
+    header h1 { font-size: 1.8rem; margin-bottom: 0.5rem; }
+    header .meta { opacity: 0.9; font-size: 0.95rem; }
+    .category {
+      background: white; border-radius: 12px; padding: 1.5rem 2rem;
+      margin-bottom: 1.5rem; box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    .category h2 {
+      font-size: 1.3rem; color: #2c3e50; padding-bottom: 0.75rem;
+      border-bottom: 2px solid #edf2f7; margin-bottom: 1rem;
+      display: flex; align-items: center; gap: 0.75rem;
+    }
+    .count {
+      background: #667eea; color: white; font-size: 0.75rem;
+      padding: 0.2rem 0.6rem; border-radius: 999px; font-weight: normal;
+    }
+    .article { padding: 1rem 0; border-bottom: 1px solid #f0f0f0; }
+    .article:last-child { border-bottom: none; }
+    .article h3 { font-size: 1.05rem; margin-bottom: 0.4rem; }
+    .article h3 a { color: #2c5282; text-decoration: none; }
+    .article h3 a:hover { text-decoration: underline; }
+    .article .source { font-size: 0.85rem; color: #718096; margin-bottom: 0.5rem; }
+    .article .summary { font-size: 0.95rem; color: #4a5568; }
+    .ai-badge {
+      display: inline-block; background: #e6fffa; color: #234e52;
+      font-size: 0.7rem; padding: 0.1rem 0.4rem; border-radius: 4px;
+      margin-right: 0.4rem;
+    }
+    .translated-badge {
+      display: inline-block; background: #fef3c7; color: #78350f;
+      font-size: 0.7rem; padding: 0.1rem 0.4rem; border-radius: 4px;
+      margin-right: 0.4rem;
+    }
+    .original-title {
+      font-size: 0.8rem; color: #718096; margin-bottom: 0.3rem;
+      font-style: italic;
+    }
+    footer { text-align: center; padding: 2rem 0; color: #718096; font-size: 0.85rem; }
+    .filter-bar {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(245, 247, 250, 0.95); backdrop-filter: blur(8px);
+      padding: 1rem 0; margin: -1rem 0 1.5rem; border-bottom: 1px solid #e2e8f0;
+    }
+    .filter-search {
+      width: 100%; padding: 0.6rem 1rem; font-size: 0.95rem;
+      border: 1px solid #cbd5e0; border-radius: 8px; margin-bottom: 0.75rem;
+      background: white;
+    }
+    .filter-search:focus { outline: none; border-color: #667eea; }
+    .filter-buttons { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .filter-btn {
+      padding: 0.4rem 0.9rem; font-size: 0.85rem; cursor: pointer;
+      background: white; border: 1px solid #cbd5e0; border-radius: 999px;
+      color: #4a5568; display: inline-flex; align-items: center; gap: 0.4rem;
+      transition: all 0.15s;
+    }
+    .filter-btn:hover { border-color: #667eea; color: #667eea; }
+    .filter-btn.active {
+      background: #667eea; border-color: #667eea; color: white;
+    }
+    .filter-btn.active .count { background: rgba(255,255,255,0.3); }
+    .filter-btn .count {
+      background: #edf2f7; color: inherit; font-size: 0.7rem;
+      padding: 0.1rem 0.5rem; border-radius: 999px;
+    }
+    .no-results {
+      text-align: center; padding: 3rem 1rem; color: #718096;
+      background: white; border-radius: 12px;
+    }
+    .category.hidden, .article.hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>📰 Tech News Daily</h1>
+      <div class="meta">2026年12月08日 / 全18件</div>
+    </header>
+    <div class="filter-bar">
+      <input type="search" class="filter-search" id="searchInput" placeholder="🔍 タイトル・要約・配信元で検索...">
+      <div class="filter-buttons"><button class="filter-btn active" data-filter="all">すべて</button><button class="filter-btn" data-filter="ガジェット・一般テック">ガジェット・一般テック <span class="count">8</span></button><button class="filter-btn" data-filter="セキュリティ">セキュリティ <span class="count">4</span></button><button class="filter-btn" data-filter="AI・機械学習">AI・機械学習 <span class="count">3</span></button><button class="filter-btn" data-filter=".NET・C#">.NET・C# <span class="count">2</span></button><button class="filter-btn" data-filter="Web開発・フロントエンド">Web開発・フロントエンド <span class="count">1</span></button></div>
+    </div>
+    
+        <section class="category" data-category="ガジェット・一般テック">
+          <h2>ガジェット・一般テック <span class="count">8</span></h2>
+          <div class="articles">
+      <article class="article">
+        <h3><a href="https://www.bbc.co.uk/news/articles/ckn90q9y3geyo?at_medium=RSS&at_campaign=rss" target="_blank" rel="noopener">Retail giant Woolworths websites down after new suspected cyberattack</a></h3>
+        
+        <div class="source">BBC Technology · 12/08 06:52</div>
+        <p class="summary">It comes days after the Australian firm said a database with the information of 14m customers was breached.</p>
+      </article>
+
+      <article class="article">
+        <h3><a href="https://www.itmedia.co.jp/news/article/2612/08/2000003823/" target="_blank" rel="noopener">「3COINS」などの公式通販「PAL CLOSET」に不正アクセス、退会者含む会員情報約960万件漏えい</a></h3>
+        
+        <div class="source">ITmedia NEWS · 12/08 04:20</div>
+        <p class="summary">スリコやチャオパニックなど多数のブランドを展開するパル社の通販サイト「PAL CLOSET」に不正アクセス。退会者を含む会員情報約960万件（うち約408万件は注文情報）が外部へ流出した。</p>
+      </article>
+
+      <article class="article">
+        <h3><a href="https://www.itmedia.co.jp/news/article/2612/08/2000003818/" target="_blank" rel="noopener">楽天グループ、24時間体制でダークウェブ監視中　「会員情報ダークウェブで販売か」報道にコメント</a></h3>
+        
+        <div class="source">ITmedia NEWS · 12/08 03:26</div>
+        <p class="summary">ダークウェブでは、国内外の大手企業から「情報を盗んだ」と称して、真偽不明のデータを売り出す投稿が後を絶たない。</p>
+      </article>
+
+      <article class="article">
+        <h3><a href="https://www.itmedia.co.jp/news/article/2612/08/2000003819/" target="_blank" rel="noopener">AnthropicのアモデイCEO、中国を含むAI開発の世界的な一時停止に条件付きで賛成</a></h3>
+        
+        <div class="source">ITmedia NEWS · 12/08 03:19</div>
+        <p class="summary">Anthropicのダリオ・アモデイCEOは、中国を含む世界規模でのAI開発の一時停止が検証可能な形で実現するなら賛成する考えをXで示した。ただ実現性は極めて低いとし、民主主義国の法規制や対中輸出規制を組み合わせた開発の減速を改めて提案。安全規制への姿勢を巡る批判にも反論し、立法への積極関与を表明した。</p>
+      </article>
+
+      <article class="article">
+        <h3><a href="https://www.itmedia.co.jp/news/article/2612/08/2000003685/" target="_blank" rel="noopener">「GitHub Copilot」導入企業、ITエンジニア新規採用が29％減　若手は約4割減　MITとMicrosoftが5414社を分析</a></h3>
+        
+        <div class="source">ITmedia NEWS · 12/08 03:00</div>
+        <p class="summary">米マサチューセッツ工科大学（MIT）とMicrosoft Researchに所属する研究者らが発表した論文「AI-Assisted Programming and Labor Demand」は、AIコーディング支援ツールの企業導入が、技術職の採用や雇用構造に与える因果効果を分析した研究報告だ。</p>
+      </article>
+
+      <article class="article">
+        <h3><a href="https://www.itmedia.co.jp/news/article/2612/08/2000003815/" target="_blank" rel="noopener">カゴヤの電源障害、原因は安全装置の設定不備　落雷がきっかけ</a></h3>
+        
+        <div class="source">ITmedia NEWS · 12/08 02:48</div>
+        <p class="summary">ブレーカーの役割を担う安全装置の設定が適切に変更されていなかったことが原因。設備自体の不具合や、設備への不正アクセスが原因ではないという。</p>
+      </article>
+
+      <article class="article">
+        <h3><a href="https://arstechnica.com/space/2026/12/nasas-roman-telescope-opens-its-eyes-to-an-infinitude-of-galactic-wonders/" target="_blank" rel="noopener">NASA's Roman telescope opens its eyes to an infinitude of galactic wonders</a></h3>
+        
+        <div class="source">Ars Technica · 12/08 02:25</div>
+        <p class="summary">"I think you'll just be left in a state of wonder at what is out there."</p>
+      </article>
+
+      <article class="article">
+        <h3><a href="https://www.itmedia.co.jp/news/article/2612/08/2000003812/" target="_blank" rel="noopener">神戸市で「書かない窓口」今月から順次区役所で導入　待ち時間短縮に期待</a></h3>
+        
+        <div class="source">ITmedia NEWS · 12/08 02:19</div>
+        <p class="summary">神戸市が区役所の転出入手続きで導入を始めた「書かない窓口」で、市の検証では5人家族の住民票の異動などにかかる滞在時間が約36分から約16分に削減できた。</p>
+      </article></div>
+        </section>
+
+        <section class="category" data-category="セキュリティ">
+          <h2>セキュリティ <span class="count">4</span></h2>
+          <div class="articles">
+      <article class="article">
+        <h3><a href="https://isc.sans.edu/diary/rss/33586" target="_blank" rel="noopener">ISC Stormcast For Tuesday, December 8th, 2026 https://isc.sans.edu/podcastdetail/10208, (Tue, Dec 8th)</a></h3>
+        
+        <div class="source">SANS Internet Storm Center · 12/08 02:00</div>
+        
+      </article>
+
+      <article class="article">
+        <h3><a href="https://isc.sans.edu/diary/rss/33584" target="_blank" rel="noopener">Shoulders I Have Stood Upon, (Mon, Dec 7th)</a></h3>
+        
+        <div class="source">SANS Internet Storm Center · 12/07 21:49</div>
+        <p class="summary">All of us have an origin story and some of those are interesting to others. But all of them are important, because they help shape who we are now. We build upon what we experience and those who work with us. I often talk about standing on the shoulders of giants and needing to be the shoulders other...</p>
+      </article>
+
+      <article class="article">
+        <h3><a href="https://isc.sans.edu/diary/rss/33582" target="_blank" rel="noopener">One Does Not Simply Panic About Agentic AI, (Mon, Dec 7th)</a></h3>
+        
+        <div class="source">SANS Internet Storm Center · 12/07 20:05</div>
+        <p class="summary">If you&&#x23&#x3b;x26&#x3b;&#x23&#x3b;39&#x3b;ve been reading any cybersecurity marketing lately, you will have been told that Agentic Offensive Frameworks (AOFs) are about to rewrite the threat landscape. Every vendor has a story about autonomous AI attackers and the dangers they pose, and every st...</p>
+      </article>
+
+      <article class="article">
+        <h3><a href="https://www.schneier.com/blog/archives/2026/12/privacy-violations-in-llms.html" target="_blank" rel="noopener">Privacy Violations in LLMs</a></h3>
+        
+        <div class="source">Schneier on Security · 12/07 12:03</div>
+        <p class="summary">Turns out LLMs regularly violate privacy: We sent nearly two million AI prompts containing unique, trackable secrets to AI providers, then watched where those secrets surfaced. What we found revealed security breaches, prompt theft, and widespread failures to protect customer data. Over a five-month...</p>
+      </article></div>
+        </section>
+
+        <section class="category" data-category="AI・機械学習">
+          <h2>AI・機械学習 <span class="count">3</span></h2>
+          <div class="articles">
+      <article class="article">
+        <h3><a href="https://www.technologyreview.com/2026/12/07/1151431/ais-cryptography-scare-exposed-a-communication-problem-that-isnt-going-away/" target="_blank" rel="noopener">AI’s cryptography scare exposed a communication problem that isn’t going away</a></h3>
+        
+        <div class="source">MIT Technology Review - AI · 12/07 18:28</div>
+        <p class="summary">This story originally appeared in The Algorithm, our weekly newsletter on AI. To get stories like this in your inbox first, sign up here. Cryptography—which hides sensitive data like bank information and state secrets behind exceedingly difficult math—is something you rarely hear about when it’s wor...</p>
+      </article>
+
+      <article class="article">
+        <h3><a href="https://blog.google/innovation-and-ai/technology/developers-tools/kaggle-ai-evaluation-intensive-course-january-2027/" target="_blank" rel="noopener">Join Google and Kaggle’s new AI Evaluation Intensive</a></h3>
+        
+        <div class="source">Google AI Blog · 12/07 18:00</div>
+        <p class="summary">Abstract intersecting boxes</p>
+      </article>
+
+      <article class="article">
+        <h3><a href="https://www.technologyreview.com/2026/12/07/1151253/openais-chief-scientist-we-must-establish-a-stopping-point/" target="_blank" rel="noopener">OpenAI’s chief scientist: “We must establish a stopping point”</a></h3>
+        
+        <div class="source">MIT Technology Review - AI · 12/07 11:21</div>
+        <p class="summary">Each time I speak to OpenAI’s chief scientist, Jakub Pachocki, he sounds more worried about the future than he did the time before. “The scenario I am most concerned about is that we will enter an arms race on AI,” he told me last Tuesday. “I’m worried that unchecked development could lead to system...</p>
+      </article></div>
+        </section>
+
+        <section class="category" data-category=".NET・C#">
+          <h2>.NET・C# <span class="count">2</span></h2>
+          <div class="articles">
+      <article class="article">
+        <h3><a href="https://devblogs.microsoft.com/dotnet/jellyfin-semantic-search-dotnet-ai-stack/" target="_blank" rel="noopener">Add semantic search to Jellyfin with the .NET AI stack</a></h3>
+        
+        <div class="source">.NET Blog · 12/07 18:05</div>
+        <p class="summary">Follow a scanned book and a search query through Jellyfin 12 to see how a thin plugin and small, swappable .NET AI building blocks add semantic search to Jellyfin. The post Add semantic search to Jellyfin with the .NET AI stack appeared first on .NET Blog.</p>
+      </article>
+
+      <article class="article">
+        <h3><a href="https://devblogs.microsoft.com/dotnet/jellyfin-semantic-search-dotnet-ai-stack/" target="_blank" rel="noopener">Add semantic search to Jellyfin with the .NET AI stack</a></h3>
+        
+        <div class="source">ASP.NET Blog · 12/07 18:05</div>
+        <p class="summary">Follow a scanned book and a search query through Jellyfin 12 to see how a thin plugin and small, swappable .NET AI building blocks add semantic search to Jellyfin. The post Add semantic search to Jellyfin with the .NET AI stack appeared first on .NET Blog.</p>
+      </article></div>
+        </section>
+
+        <section class="category" data-category="Web開発・フロントエンド">
+          <h2>Web開発・フロントエンド <span class="count">1</span></h2>
+          <div class="articles">
+      <article class="article">
+        <h3><a href="https://css-tricks.com/random-css-shapes/" target="_blank" rel="noopener">Let’s Create random() CSS Shapes</a></h3>
+        
+        <div class="source">CSS-Tricks · 12/07 15:08</div>
+        <p class="summary">In case you missed it, we got a new random()! Follow along to master this new CSS feature while creating cool shapes! Let’s Create random() CSS Shapes originally handwritten and published with love on CSS-Tricks. You should really get the newsletter as well.</p>
+      </article></div>
+        </section>
+    <div class="no-results" id="noResults" style="display:none;">該当する記事がありません</div>
+    <footer>Powered by GitHub Actions + Claude API</footer>
+  </div>
+  <script>
+    (function() {
+      const searchInput = document.getElementById('searchInput');
+      const noResults = document.getElementById('noResults');
+      const buttons = document.querySelectorAll('.filter-btn');
+      const categories = document.querySelectorAll('.category');
+      let activeFilter = 'all';
+
+      function applyFilter() {
+        const keyword = searchInput.value.trim().toLowerCase();
+        let visibleCount = 0;
+
+        categories.forEach(cat => {
+          const catName = cat.dataset.category;
+          const catMatch = activeFilter === 'all' || activeFilter === catName;
+          let catVisible = 0;
+
+          cat.querySelectorAll('.article').forEach(art => {
+            const text = art.textContent.toLowerCase();
+            const kwMatch = !keyword || text.includes(keyword);
+            const show = catMatch && kwMatch;
+            art.classList.toggle('hidden', !show);
+            if (show) catVisible++;
+          });
+
+          cat.classList.toggle('hidden', catVisible === 0);
+          visibleCount += catVisible;
+        });
+
+        noResults.style.display = visibleCount === 0 ? 'block' : 'none';
+      }
+
+      buttons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          buttons.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeFilter = btn.dataset.filter;
+          applyFilter();
+        });
+      });
+
+      searchInput.addEventListener('input', applyFilter);
+    })();
+  </script>
+</body>
+</html>
