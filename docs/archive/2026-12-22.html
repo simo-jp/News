@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tech News Daily - 2026年12月22日</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", sans-serif;
+      line-height: 1.7; color: #1a1a1a; background: #f5f7fa;
+      padding: 2rem 1rem;
+    }
+    .container { max-width: 860px; margin: 0 auto; }
+    header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white; padding: 2rem; border-radius: 12px; margin-bottom: 2rem;
+    }
+    header h1 { font-size: 1.8rem; margin-bottom: 0.5rem; }
+    header .meta { opacity: 0.9; font-size: 0.95rem; }
+    .category {
+      background: white; border-radius: 12px; padding: 1.5rem 2rem;
+      margin-bottom: 1.5rem; box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    .category h2 {
+      font-size: 1.3rem; color: #2c3e50; padding-bottom: 0.75rem;
+      border-bottom: 2px solid #edf2f7; margin-bottom: 1rem;
+      display: flex; align-items: center; gap: 0.75rem;
+    }
+    .count {
+      background: #667eea; color: white; font-size: 0.75rem;
+      padding: 0.2rem 0.6rem; border-radius: 999px; font-weight: normal;
+    }
+    .article { padding: 1rem 0; border-bottom: 1px solid #f0f0f0; }
+    .article:last-child { border-bottom: none; }
+    .article h3 { font-size: 1.05rem; margin-bottom: 0.4rem; }
+    .article h3 a { color: #2c5282; text-decoration: none; }
+    .article h3 a:hover { text-decoration: underline; }
+    .article .source { font-size: 0.85rem; color: #718096; margin-bottom: 0.5rem; }
+    .article .summary { font-size: 0.95rem; color: #4a5568; }
+    .ai-badge {
+      display: inline-block; background: #e6fffa; color: #234e52;
+      font-size: 0.7rem; padding: 0.1rem 0.4rem; border-radius: 4px;
+      margin-right: 0.4rem;
+    }
+    .translated-badge {
+      display: inline-block; background: #fef3c7; color: #78350f;
+      font-size: 0.7rem; padding: 0.1rem 0.4rem; border-radius: 4px;
+      margin-right: 0.4rem;
+    }
+    .original-title {
+      font-size: 0.8rem; color: #718096; margin-bottom: 0.3rem;
+      font-style: italic;
+    }
+    footer { text-align: center; padding: 2rem 0; color: #718096; font-size: 0.85rem; }
+    .filter-bar {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(245, 247, 250, 0.95); backdrop-filter: blur(8px);
+      padding: 1rem 0; margin: -1rem 0 1.5rem; border-bottom: 1px solid #e2e8f0;
+    }
+    .filter-search {
+      width: 100%; padding: 0.6rem 1rem; font-size: 0.95rem;
+      border: 1px solid #cbd5e0; border-radius: 8px; margin-bottom: 0.75rem;
+      background: white;
+    }
+    .filter-search:focus { outline: none; border-color: #667eea; }
+    .filter-buttons { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .filter-btn {
+      padding: 0.4rem 0.9rem; font-size: 0.85rem; cursor: pointer;
+      background: white; border: 1px solid #cbd5e0; border-radius: 999px;
+      color: #4a5568; display: inline-flex; align-items: center; gap: 0.4rem;
+      transition: all 0.15s;
+    }
+    .filter-btn:hover { border-color: #667eea; color: #667eea; }
+    .filter-btn.active {
+      background: #667eea; border-color: #667eea; color: white;
+    }
+    .filter-btn.active .count { background: rgba(255,255,255,0.3); }
+    .filter-btn .count {
+      background: #edf2f7; color: inherit; font-size: 0.7rem;
+      padding: 0.1rem 0.5rem; border-radius: 999px;
+    }
+    .no-results {
+      text-align: center; padding: 3rem 1rem; color: #718096;
+      background: white; border-radius: 12px;
+    }
+    .category.hidden, .article.hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>📰 Tech News Daily</h1>
+      <div class="meta">2026年12月22日 / 全20件</div>
+    </header>
+    <div class="filter-bar">
+      <input type="search" class="filter-search" id="searchInput" placeholder="🔍 タイトル・要約・配信元で検索...">
+      <div class="filter-buttons"><button class="filter-btn active" data-filter="all">すべて</button><button class="filter-btn" data-filter="ガジェット・一般テック">ガジェット・一般テック <span class="count">8</span></button><button class="filter-btn" data-filter="セキュリティ">セキュリティ <span class="count">4</span></button><button class="filter-btn" data-filter=".NET・C#">.NET・C# <span class="count">3</span></button><button class="filter-btn" data-filter="AI・機械学習">AI・機械学習 <span class="count">5</span></button></div>
+    </div>
+    
+        <section class="category" data-category="ガジェット・一般テック">
+          <h2>ガジェット・一般テック <span class="count">8</span></h2>
+          <div class="articles">
+      <article class="article">
+        <h3><a href="https://www.bbc.co.uk/news/articles/c6y88941pj2vo?at_medium=RSS&at_campaign=rss" target="_blank" rel="noopener">US passes bill to ban prediction market bets on death and war</a></h3>
+        
+        <div class="source">BBC Technology · 12/22 02:55</div>
+        <p class="summary">Prediction platforms are facing growing scrutiny after users appeared to cash in on controversial bets.</p>
+      </article>
+
+      <article class="article">
+        <h3><a href="https://www.itmedia.co.jp/news/article/2612/22/2000004275/" target="_blank" rel="noopener">Amazon、AIアシスタント「Instinct」と買い物で提携　決済はAmazonで</a></h3>
+        
+        <div class="source">ITmedia NEWS · 12/22 02:14</div>
+        <p class="summary">Amazonは、Spear Street TechnologyのAIアシスタント「Instinct」と提携したと発表した。米国ユーザー向けに、iMessageやRCSでの買い物の相談に対し「Alexa for Shopping」を通じて商品を提案する。決済はAmazonのアプリやWebで行う。</p>
+      </article>
+
+      <article class="article">
+        <h3><a href="https://www.itmedia.co.jp/news/article/2612/22/2000004274/" target="_blank" rel="noopener">三菱UFJ銀も「iOS更新」呼び掛け　広告見ただけで不正プログラム感染のおそれも</a></h3>
+        
+        <div class="source">ITmedia NEWS · 12/22 01:39</div>
+        <p class="summary">古いiOSの脆弱性を狙った端末乗っ取り事案をめぐっては、三井住友銀行が21日、対策として銀行アプリのサポート対象をiOS 15.2以上からiOS 18以上に引き上げると発表した。</p>
+      </article>
+
+      <article class="article">
+        <h3><a href="https://www.itmedia.co.jp/news/article/2612/22/2000004273/" target="_blank" rel="noopener">Meta、「Muse Network」発表　パーソナルAIエージェント同士が連携し、日程調整や共同作業を代行</a></h3>
+        
+        <div class="source">ITmedia NEWS · 12/22 01:31</div>
+        <p class="summary">Metaは、家族や同僚のAIエージェント「Muse」と自分のMuseを接続し、日程調整や共同作業を代行させる新機能「Muse Network」を発表した。日本を含む全提供地域で利用でき、Facebookの友達やInstagramの相互フォロー相手と接続できる。相手ごとに共有ルールも細かく設定可能だ。</p>
+      </article>
+
+      <article class="article">
+        <h3><a href="https://www.itmedia.co.jp/news/article/2612/22/2000004264/" target="_blank" rel="noopener">会社で使っていいAI、ダメなAI　漫画「1週間後に生成AIで恥をかく新入社員」【残り6日】</a></h3>
+        
+        <div class="source">ITmedia NEWS · 12/22 01:08</div>
+        <p class="summary">とある企業に入社した新入社員「ニイジマ」が、AI活用の“地雷”を踏みまくっていく様子を通して、会社におけるAIの使い方、その初歩を紹介します。</p>
+      </article>
+
+      <article class="article">
+        <h3><a href="https://www.itmedia.co.jp/news/article/2612/22/2000004161/" target="_blank" rel="noopener">延期とサービス停止を経て、ようやく始動　ドコモ・バイクシェア改め「NOLL」が新料金と新型車両を急いだワケ</a></h3>
+        
+        <div class="source">ITmedia NEWS · 12/22 01:00</div>
+        <p class="summary">ドコモ・バイクシェアが「NOLL」として再出発しました。3月の発表から延期を重ね、8月には全国規模のサービス停止も起きた中で、同社はなぜ新料金と新型車両の導入を急いだのか。課金単位の短縮と月額会員の回数上限は、通勤で使うユーザーに何をもたらすのか。新料金の最低単位「10分」で実際にどこまで行けるのか、広島で新型車両に乗って試しました。</p>
+      </article>
+
+      <article class="article">
+        <h3><a href="https://www.itmedia.co.jp/news/article/2612/22/2000003975/" target="_blank" rel="noopener">人を雇う代わりに“知能”を買う時代へ　AIがもたらす「ノウハウの商品化」は日本企業の追い風になるか</a></h3>
+        
+        <div class="source">ITmedia NEWS · 12/22 00:00</div>
+        <p class="summary">人を雇い、設備やソフトウェアを買う。企業はそうやって仕事を動かしてきた。だがAIエージェントが「働く」ようになり、その前提が揺らぎ始めている。人件費の次に、企業は何を買うのか。そして自社のどんな知識が、他社にとっての商品になるのか。生成AIブームの先に見えてきた「AIトークン経済社会」の輪郭を、企業の支出と売上の両面から描く。</p>
+      </article>
+
+      <article class="article">
+        <h3><a href="https://www.itmedia.co.jp/news/article/2612/22/2000004267/" target="_blank" rel="noopener">OpenAI、最先端AIモデルを企業や研究機関に先行提供する「Voyager」始動　第1弾は「GPT-Ada」</a></h3>
+        
+        <div class="source">ITmedia NEWS · 12/21 23:50</div>
+        <p class="summary">OpenAIは、一般公開前の最先端AIモデルを企業や研究機関に先行提供し共同開発する新プログラム「OpenAI Voyager」を発表した。第1弾として、同社内で既に活用している新モデル「GPT-Ada」を提供し、GitHub Copilotでも一部法人向けに非公開プレビューを開始。AMDやShopify、マツダなどの活用事例も紹介した。</p>
+      </article></div>
+        </section>
+
+        <section class="category" data-category="セキュリティ">
+          <h2>セキュリティ <span class="count">4</span></h2>
+          <div class="articles">
+      <article class="article">
+        <h3><a href="https://isc.sans.edu/diary/rss/33646" target="_blank" rel="noopener">ISC Stormcast For Tuesday, December 22nd, 2026 https://isc.sans.edu/podcastdetail/10228, (Tue, Dec 22nd)</a></h3>
+        
+        <div class="source">SANS Internet Storm Center · 12/22 02:00</div>
+        
+      </article>
+
+      <article class="article">
+        <h3><a href="https://krebsonsecurity.com/2026/12/alleged-shinyhunters-members-indicted-as-murder-for-hire-details-emerge/" target="_blank" rel="noopener">Alleged ShinyHunters Members Indicted as Murder-for-Hire Details Emerge</a></h3>
+        
+        <div class="source">Krebs on Security · 12/21 23:05</div>
+        <p class="summary">The Department of Justice (DOJ) today unsealed an indictment against two French nationals wanted for alleged involvement with ShinyHunters, a prolific data theft and cyber extortion group. Meanwhile, the alleged leader of the cybercrime gang faced murder-for-hire charges in a Netherlands court today...</p>
+      </article>
+
+      <article class="article">
+        <h3><a href="https://isc.sans.edu/diary/rss/33644" target="_blank" rel="noopener">How One Script Turned Thousands of Honeypot Events Into Attack Observations &#x5b;Guest Diary&#x5d;, (Mon, Dec 21st)</a></h3>
+        
+        <div class="source">SANS Internet Storm Center · 12/21 12:07</div>
+        <p class="summary">&#x5b;This is a Guest Diary by Alain Jesulus (The Tech Dr.), an ISC intern as part of the SANS.edu BACS program&#x5d;&#xd;</p>
+      </article>
+
+      <article class="article">
+        <h3><a href="https://www.schneier.com/blog/archives/2026/12/meta-spies-on-muse-conversations.html" target="_blank" rel="noopener">Meta Spies on Muse Conversations</a></h3>
+        
+        <div class="source">Schneier on Security · 12/21 12:02</div>
+        <p class="summary">Of course Meta is spying on your conversations with its AI models&#8212;how could they resist? Now they&#8217;ve made it official, with something called &#8220;interests&#8220;: We are introducing Interests, an optional new connector that enables Muse to share your interests with Meta&#8217;s other ...</p>
+      </article></div>
+        </section>
+
+        <section class="category" data-category=".NET・C#">
+          <h2>.NET・C# <span class="count">3</span></h2>
+          <div class="articles">
+      <article class="article">
+        <h3><a href="https://devblogs.microsoft.com/blog/azure-functions-hosted-skills/" target="_blank" rel="noopener">Azure Functions Hosted Skills, Meet The Squish</a></h3>
+        
+        <div class="source">Microsoft DevBlogs (全体) · 12/21 20:00</div>
+        <p class="summary">Use Azure Functions Hosted Skills to combine LLM intent routing with deterministic, event-driven business logic. The post Azure Functions Hosted Skills, Meet The Squish appeared first on Microsoft for Developers.</p>
+      </article>
+
+      <article class="article">
+        <h3><a href="https://devblogs.microsoft.com/dotnet/whats-new-in-cameraview-v9/" target="_blank" rel="noopener">QR scanning, photo effects, and live filters in CameraView v9</a></h3>
+        
+        <div class="source">.NET Blog · 12/21 18:05</div>
+        <p class="summary">Scan QR codes, resize captured photos, and filter the live viewfinder with CameraView v9.0.0 for .NET MAUI. The post QR scanning, photo effects, and live filters in CameraView v9 appeared first on .NET Blog.</p>
+      </article>
+
+      <article class="article">
+        <h3><a href="https://devblogs.microsoft.com/dotnet/whats-new-in-cameraview-v9/" target="_blank" rel="noopener">QR scanning, photo effects, and live filters in CameraView v9</a></h3>
+        
+        <div class="source">ASP.NET Blog · 12/21 18:05</div>
+        <p class="summary">Scan QR codes, resize captured photos, and filter the live viewfinder with CameraView v9.0.0 for .NET MAUI. The post QR scanning, photo effects, and live filters in CameraView v9 appeared first on .NET Blog.</p>
+      </article></div>
+        </section>
+
+        <section class="category" data-category="AI・機械学習">
+          <h2>AI・機械学習 <span class="count">5</span></h2>
+          <div class="articles">
+      <article class="article">
+        <h3><a href="https://www.technologyreview.com/2026/12/21/1154381/why-biologists-sense-an-ai-reckoning-ahead/" target="_blank" rel="noopener">Why biologists sense an AI reckoning ahead</a></h3>
+        
+        <div class="source">MIT Technology Review - AI · 12/21 19:26</div>
+        <p class="summary">This story originally appeared in The Algorithm, our weekly newsletter on AI. To get stories like this in your inbox first,&#160;sign up here. Last Thursday, Anthropic released more than 250 scientific conjectures—unproven hypotheses—on everything from shark genes to autoimmune diseases. It generate...</p>
+      </article>
+
+      <article class="article">
+        <h3><a href="https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/" target="_blank" rel="noopener">70 of our most helpful tips and prompts of 2026</a></h3>
+        
+        <div class="source">Google AI Blog · 12/21 16:00</div>
+        <p class="summary">Animated 2026 roundup banner cycling “Tips for” headlines across nine topics beside matching 3D everyday objects.</p>
+      </article>
+
+      <article class="article">
+        <h3><a href="https://openai.com/index/voyager" target="_blank" rel="noopener">Introducing OpenAI Voyager</a></h3>
+        
+        <div class="source">OpenAI Blog · 12/21 14:00</div>
+        <p class="summary">OpenAI Voyager is a new program giving companies and researchers access to the next major leaps in AI capabilities to solve longstanding problems and achieve previously impossible results.</p>
+      </article>
+
+      <article class="article">
+        <h3><a href="https://openai.com/index/gpt-ada-physics" target="_blank" rel="noopener">GPT-Ada helps physicists make progress on decades-old problems</a></h3>
+        
+        <div class="source">OpenAI Blog · 12/21 06:00</div>
+        <p class="summary">In two preprints, physicists describe how GPT-Ada helped them model an accelerating universe and move closer to simulating the Standard Model in real time.</p>
+      </article>
+
+      <article class="article">
+        <h3><a href="https://openai.com/index/next-generation-game-development" target="_blank" rel="noopener">The next generation of game development</a></h3>
+        
+        <div class="source">OpenAI Blog · 12/21 05:44</div>
+        <p class="summary">OpenAI used GPT-Ada to build two games in two weeks. We adapted CRITTERZ with the filmmakers and built Bite Size Town from scratch.</p>
+      </article></div>
+        </section>
+    <div class="no-results" id="noResults" style="display:none;">該当する記事がありません</div>
+    <footer>Powered by GitHub Actions + Claude API</footer>
+  </div>
+  <script>
+    (function() {
+      const searchInput = document.getElementById('searchInput');
+      const noResults = document.getElementById('noResults');
+      const buttons = document.querySelectorAll('.filter-btn');
+      const categories = document.querySelectorAll('.category');
+      let activeFilter = 'all';
+
+      function applyFilter() {
+        const keyword = searchInput.value.trim().toLowerCase();
+        let visibleCount = 0;
+
+        categories.forEach(cat => {
+          const catName = cat.dataset.category;
+          const catMatch = activeFilter === 'all' || activeFilter === catName;
+          let catVisible = 0;
+
+          cat.querySelectorAll('.article').forEach(art => {
+            const text = art.textContent.toLowerCase();
+            const kwMatch = !keyword || text.includes(keyword);
+            const show = catMatch && kwMatch;
+            art.classList.toggle('hidden', !show);
+            if (show) catVisible++;
+          });
+
+          cat.classList.toggle('hidden', catVisible === 0);
+          visibleCount += catVisible;
+        });
+
+        noResults.style.display = visibleCount === 0 ? 'block' : 'none';
+      }
+
+      buttons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          buttons.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeFilter = btn.dataset.filter;
+          applyFilter();
+        });
+      });
+
+      searchInput.addEventListener('input', applyFilter);
+    })();
+  </script>
+</body>
+</html>
