@@ -3,281 +3,239 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tech News Daily - 2026年12月23日</title>
+  <title>Tech News Daily - 2026年12月23日（水）</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", sans-serif;
-      line-height: 1.7; color: #1a1a1a; background: #f5f7fa;
-      padding: 2rem 1rem;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif;
+      line-height: 1.6; color: #1f2937; background: #f4f5f7;
+      padding: 1.5rem 1rem; overflow-wrap: anywhere;
     }
-    .container { max-width: 860px; margin: 0 auto; }
+    a { color: inherit; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible {
+      outline: 2px solid #1d4ed8; outline-offset: 2px;
+    }
+    .container { max-width: 1080px; margin: 0 auto; }
     header {
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-      color: white; padding: 2rem; border-radius: 12px; margin-bottom: 2rem;
+      display: flex; flex-wrap: wrap; align-items: baseline;
+      gap: 0.25rem 1rem; margin-bottom: 1rem;
     }
-    header h1 { font-size: 1.8rem; margin-bottom: 0.5rem; }
-    header .meta { opacity: 0.9; font-size: 0.95rem; }
-    .category {
-      background: white; border-radius: 12px; padding: 1.5rem 2rem;
-      margin-bottom: 1.5rem; box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    header h1 { font-size: 1.4rem; }
+    header .meta { color: #4b5563; font-size: 0.95rem; }
+
+    .digest {
+      background: #1f2937; color: white; border-radius: 12px;
+      padding: 1.25rem 1.5rem; margin-bottom: 1rem;
     }
-    .category h2 {
-      font-size: 1.3rem; color: #2c3e50; padding-bottom: 0.75rem;
-      border-bottom: 2px solid #edf2f7; margin-bottom: 1rem;
-      display: flex; align-items: center; gap: 0.75rem;
+    .digest h2 { font-size: 1.1rem; margin-bottom: 0.5rem; }
+    .digest ol { list-style: none; }
+    .digest li + li { border-top: 1px solid #374151; }
+    .digest a { display: flex; align-items: baseline; gap: 0.75rem; padding: 0.55rem 0; }
+    .digest .tag {
+      flex: 0 0 11.5rem; background: white; border-radius: 4px; text-align: center;
+      font-size: 0.75rem; font-weight: 700; padding: 0.1rem 0.5rem;
     }
-    .count {
-      background: #667eea; color: white; font-size: 0.75rem;
-      padding: 0.2rem 0.6rem; border-radius: 999px; font-weight: normal;
-    }
-    .article { padding: 1rem 0; border-bottom: 1px solid #f0f0f0; }
-    .article:last-child { border-bottom: none; }
-    .article h3 { font-size: 1.05rem; margin-bottom: 0.4rem; }
-    .article h3 a { color: #2c5282; text-decoration: none; }
-    .article h3 a:hover { text-decoration: underline; }
-    .article .source { font-size: 0.85rem; color: #718096; margin-bottom: 0.5rem; }
-    .article .summary { font-size: 0.95rem; color: #4a5568; }
-    .ai-badge {
-      display: inline-block; background: #e6fffa; color: #234e52;
-      font-size: 0.7rem; padding: 0.1rem 0.4rem; border-radius: 4px;
-      margin-right: 0.4rem;
-    }
-    .translated-badge {
-      display: inline-block; background: #fef3c7; color: #78350f;
-      font-size: 0.7rem; padding: 0.1rem 0.4rem; border-radius: 4px;
-      margin-right: 0.4rem;
-    }
-    .original-title {
-      font-size: 0.8rem; color: #718096; margin-bottom: 0.3rem;
-      font-style: italic;
-    }
-    footer { text-align: center; padding: 2rem 0; color: #718096; font-size: 0.85rem; }
+    .digest-text { font-size: 1.05rem; font-weight: 600; }
+
     .filter-bar {
-      position: sticky; top: 0; z-index: 10;
-      background: rgba(245, 247, 250, 0.95); backdrop-filter: blur(8px);
-      padding: 1rem 0; margin: -1rem 0 1.5rem; border-bottom: 1px solid #e2e8f0;
+      position: sticky; top: 0; z-index: 10; background: #f4f5f7;
+      display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center;
+      padding: 0.75rem 0; margin-bottom: 0.75rem;
     }
     .filter-search {
-      width: 100%; padding: 0.6rem 1rem; font-size: 0.95rem;
-      border: 1px solid #cbd5e0; border-radius: 8px; margin-bottom: 0.75rem;
-      background: white;
+      flex: 1 1 160px; min-width: 0; padding: 0.45rem 0.9rem; font-size: 1rem;
+      border: 1px solid #9ca3af; border-radius: 8px; background: white;
     }
-    .filter-search:focus { outline: none; border-color: #667eea; }
-    .filter-buttons { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .filter-buttons { display: flex; flex-wrap: wrap; gap: 0.4rem; }
     .filter-btn {
-      padding: 0.4rem 0.9rem; font-size: 0.85rem; cursor: pointer;
-      background: white; border: 1px solid #cbd5e0; border-radius: 999px;
-      color: #4a5568; display: inline-flex; align-items: center; gap: 0.4rem;
-      transition: all 0.15s;
+      padding: 0.4rem 0.8rem; font: inherit; font-size: 0.85rem; cursor: pointer;
+      background: white; border: 1px solid #d1d5db; border-radius: 999px;
+      color: #374151; white-space: nowrap;
     }
-    .filter-btn:hover { border-color: #667eea; color: #667eea; }
-    .filter-btn.active {
-      background: #667eea; border-color: #667eea; color: white;
+    .filter-btn:hover { border-color: #1f2937; }
+    .filter-btn.active { background: #1f2937; border-color: #1f2937; color: white; }
+
+    .category { margin-bottom: 2rem; }
+    .category h2 { font-size: 1.15rem; margin-bottom: 0.6rem; }
+    .category h2 .count { color: #4b5563; font-size: 0.85rem; font-weight: normal; }
+    .articles {
+      display: grid; gap: 0.75rem;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
     }
-    .filter-btn.active .count { background: rgba(255,255,255,0.3); }
-    .filter-btn .count {
-      background: #edf2f7; color: inherit; font-size: 0.7rem;
-      padding: 0.1rem 0.5rem; border-radius: 999px;
+    .article {
+      background: white; border: 1px solid #e5e7eb; border-radius: 10px;
+      padding: 0.9rem 1.1rem; scroll-margin-top: 8rem;
     }
-    .no-results {
-      text-align: center; padding: 3rem 1rem; color: #718096;
-      background: white; border-radius: 12px;
+    .article:target { border-color: #1d4ed8; box-shadow: 0 0 0 2px #bfdbfe; }
+    .article h3 { font-size: 1.05rem; line-height: 1.45; }
+    .article .summary { margin-top: 0.35rem; font-size: 0.95rem; color: #374151; }
+    .article .source { margin-top: 0.4rem; font-size: 0.8rem; color: #6b7280; }
+    .article details { margin-top: 0.4rem; font-size: 0.9rem; color: #374151; }
+    .article details summary { cursor: pointer; color: #1d4ed8; font-size: 0.85rem; }
+    .article details ul { padding-left: 1.2rem; margin-top: 0.3rem; }
+    .article details p { margin-top: 0.3rem; }
+    .original-title { font-size: 0.8rem; color: #6b7280; }
+
+    .no-results { text-align: center; padding: 3rem 1rem; color: #4b5563; }
+    footer { text-align: center; padding: 1rem 0; color: #6b7280; font-size: 0.85rem; }
+    .hidden { display: none; }
+    @media (max-width: 640px) {
+      .digest { padding: 1rem; }
+      .digest a { display: block; }
+      .digest .tag { display: inline-block; }
+      .digest-text { display: block; margin-top: 0.2rem; font-size: 1rem; }
+      .filter-search { flex-basis: 100%; }
+      .filter-buttons { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; padding: 3px; }
     }
-    .category.hidden, .article.hidden { display: none; }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
-      <h1>📰 Tech News Daily</h1>
-      <div class="meta">2026年12月23日 / 全22件</div>
+      <h1>Tech News Daily</h1>
+      <div class="meta">2026年12月23日（水） 全19件</div>
     </header>
+    <section class="digest" id="digest">
+      <h2>カテゴリ別の最新ニュース</h2>
+      <ol><li><a href="#a-d0593ec08052"><span class="tag" style="color:#b45309">ガジェット・一般テック</span><span class="digest-text">I tested five of the latest MacBook Neo competitors — they’re surprisingly good</span></a></li><li><a href="#a-54918e5e83fd"><span class="tag" style="color:#b91c1c">セキュリティ</span><span class="digest-text">Anthropic’s Offer to Fund Biology Research</span></a></li><li><a href="#a-5e644bc9244f"><span class="tag" style="color:#0f766e">.NET・C#</span><span class="digest-text">The Workaround That Outlived the Problem</span></a></li><li><a href="#a-84e64b8c45ed"><span class="tag" style="color:#6d28d9">AI・機械学習</span><span class="digest-text">The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra</span></a></li><li><a href="#a-6f72830e40fa"><span class="tag" style="color:#0369a1">Web開発・フロントエンド</span><span class="digest-text">What’s !important Newsletter #24</span></a></li></ol>
+    </section>
     <div class="filter-bar">
-      <input type="search" class="filter-search" id="searchInput" placeholder="🔍 タイトル・要約・配信元で検索...">
-      <div class="filter-buttons"><button class="filter-btn active" data-filter="all">すべて</button><button class="filter-btn" data-filter="セキュリティ">セキュリティ <span class="count">8</span></button><button class="filter-btn" data-filter="ガジェット・一般テック">ガジェット・一般テック <span class="count">8</span></button><button class="filter-btn" data-filter=".NET・C#">.NET・C# <span class="count">1</span></button><button class="filter-btn" data-filter="AI・機械学習">AI・機械学習 <span class="count">3</span></button><button class="filter-btn" data-filter="Web開発・フロントエンド">Web開発・フロントエンド <span class="count">2</span></button></div>
+      <div class="filter-buttons"><button class="filter-btn active" aria-pressed="true" data-filter="all">すべて</button><button class="filter-btn" aria-pressed="false" data-filter="ガジェット・一般テック">ガジェット・一般テック <span class="count">8</span></button><button class="filter-btn" aria-pressed="false" data-filter="セキュリティ">セキュリティ <span class="count">8</span></button><button class="filter-btn" aria-pressed="false" data-filter=".NET・C#">.NET・C# <span class="count">1</span></button><button class="filter-btn" aria-pressed="false" data-filter="AI・機械学習">AI・機械学習 <span class="count">1</span></button><button class="filter-btn" aria-pressed="false" data-filter="Web開発・フロントエンド">Web開発・フロントエンド <span class="count">1</span></button></div>
+      <input type="search" class="filter-search" id="searchInput" aria-label="記事を検索" placeholder="タイトル・要約・配信元で検索">
     </div>
     
-        <section class="category" data-category="セキュリティ">
-          <h2>セキュリティ <span class="count">8</span></h2>
-          <div class="articles">
-      <article class="article">
-        <h3><a href="https://www.jpcert.or.jp/wr/2026/wr261223.html#1" target="_blank" rel="noopener">Weekly Report: Google Chromeに複数の脆弱性</a></h3>
-        
-        <div class="source">JPCERT/CC · 12/23 00:10</div>
-        <p class="summary">Google Chromeに複数の脆弱性</p>
-      </article>
-
-      <article class="article">
-        <h3><a href="https://www.jpcert.or.jp/wr/2026/wr261223.html#2" target="_blank" rel="noopener">Weekly Report: 複数のSonicWall製品に脆弱性</a></h3>
-        
-        <div class="source">JPCERT/CC · 12/23 00:10</div>
-        <p class="summary">複数のSonicWall製品に脆弱性</p>
-      </article>
-
-      <article class="article">
-        <h3><a href="https://www.jpcert.or.jp/wr/2026/wr261223.html#3" target="_blank" rel="noopener">Weekly Report: ServiceNow AI Platformに複数の脆弱性</a></h3>
-        
-        <div class="source">JPCERT/CC · 12/23 00:10</div>
-        <p class="summary">ServiceNow AI Platformに複数の脆弱性</p>
-      </article>
-
-      <article class="article">
-        <h3><a href="https://www.jpcert.or.jp/wr/2026/wr261223.html#4" target="_blank" rel="noopener">Weekly Report: WordPress用プラグインMeta Box AIOなどに不適切な権限管理の脆弱性</a></h3>
-        
-        <div class="source">JPCERT/CC · 12/23 00:10</div>
-        <p class="summary">WordPress用プラグインMeta Box AIOなどに不適切な権限管理の脆弱性</p>
-      </article>
-
-      <article class="article">
-        <h3><a href="https://www.jpcert.or.jp/wr/2026/wr261223.html#5" target="_blank" rel="noopener">Weekly Report: ヤマハ製無線LANアクセスポイントに複数の脆弱性</a></h3>
-        
-        <div class="source">JPCERT/CC · 12/23 00:10</div>
-        <p class="summary">ヤマハ製無線LANアクセスポイントに複数の脆弱性</p>
-      </article>
-
-      <article class="article">
-        <h3><a href="https://www.jpcert.or.jp/wr/2026/wr261223.html#6" target="_blank" rel="noopener">Weekly Report: GroupSessionに複数の脆弱性</a></h3>
-        
-        <div class="source">JPCERT/CC · 12/23 00:10</div>
-        <p class="summary">GroupSessionに複数の脆弱性</p>
-      </article>
-
-      <article class="article">
-        <h3><a href="https://www.jpcert.or.jp/wr/2026/wr261223.html#7" target="_blank" rel="noopener">Weekly Report: Hinemosに認証不備の脆弱性</a></h3>
-        
-        <div class="source">JPCERT/CC · 12/23 00:10</div>
-        <p class="summary">Hinemosに認証不備の脆弱性</p>
-      </article>
-
-      <article class="article">
-        <h3><a href="https://www.jpcert.or.jp/wr/2026/wr261223.html#8" target="_blank" rel="noopener">Weekly Report: Barracuda Email Security Gatewayに重要な機能に対する認証の欠如の脆弱性</a></h3>
-        
-        <div class="source">JPCERT/CC · 12/23 00:10</div>
-        <p class="summary">Barracuda Email Security Gatewayに重要な機能に対する認証の欠如の脆弱性</p>
-      </article></div>
-        </section>
-
-        <section class="category" data-category="ガジェット・一般テック">
-          <h2>ガジェット・一般テック <span class="count">8</span></h2>
-          <div class="articles">
-      <article class="article">
-        <h3><a href="https://www.bbc.co.uk/news/articles/cw0740mk59ydo?at_medium=RSS&at_campaign=rss" target="_blank" rel="noopener">Why TV prices are beating inflation</a></h3>
-        
-        <div class="source">BBC Technology · 12/23 00:01</div>
-        <p class="summary">When most things are getting more expensive, televisions have become better value. Why is that?</p>
-      </article>
-
-      <article class="article">
-        <h3><a href="https://www.itmedia.co.jp/news/article/2612/23/2000004320/" target="_blank" rel="noopener">ユナイテッドアローズ、約542万人の個人情報漏えい　クレカ情報の一部も　EC管理・分析システムに不正アクセス</a></h3>
-        
-        <div class="source">ITmedia NEWS · 12/22 23:42</div>
-        <p class="summary">第三者が不正な手段で業務システムのアクセス制限を回避してシステム内に侵入し、サーバ内の情報の一部を持ち出したという。</p>
-      </article>
-
-      <article class="article">
-        <h3><a href="https://www.itmedia.co.jp/news/article/2612/23/2000004319/" target="_blank" rel="noopener">OpenAI、AIの推論を伴う全社内研究に安全性審査を義務化　運用実態を公開</a></h3>
-        
-        <div class="source">ITmedia NEWS · 12/22 23:39</div>
-        <p class="summary">OpenAIは、全ての社内AI研究ジョブに事前の安全性審査「safety case」を義務付けている実態を公表した。大規模エージェント実験を9月10日から約6週間停止していたことや、9?11月にモデル出力を少なくとも41回停止したことも明かし、未公開モデル「IM2」の審査文書も機密情報などを伏せた上で公開した。</p>
-      </article>
-
-      <article class="article">
-        <h3><a href="https://arstechnica.com/space/2026/12/nasa-schedules-emergency-spacewalks-for-space-station-due-to-thermal-issue/" target="_blank" rel="noopener">NASA schedules emergency spacewalks for space station due to thermal issue</a></h3>
-        
-        <div class="source">Ars Technica · 12/22 23:14</div>
-        <p class="summary">Historically, NASA has moved quickly to address issues with the cooling system.</p>
-      </article>
-
-      <article class="article">
-        <h3><a href="https://www.itmedia.co.jp/news/article/2612/23/2000004309/" target="_blank" rel="noopener">”こっそり持ち込みAI”のリスク　漫画「1週間後に生成AIで恥をかく新入社員」【残り5日】</a></h3>
-        
-        <div class="source">ITmedia NEWS · 12/22 23:00</div>
-        <p class="summary">とある企業に入社した新入社員「ニイジマ」が、AI活用の“地雷”を踏みまくっていく様子を通して、会社におけるAIの使い方、その初歩を紹介します。</p>
-      </article>
-
-      <article class="article">
-        <h3><a href="https://www.itmedia.co.jp/news/article/2612/23/2000004318/" target="_blank" rel="noopener">NHK ONEに不正アクセス、個人情報1871件流出　パスワードが不正に再設定される</a></h3>
-        
-        <div class="source">ITmedia NEWS · 12/22 22:58</div>
-        <p class="summary">1937件のアカウントでパスワードが不正に再設定され、これに伴い1871件のNHK ONEアカウントからメールアドレスなどの個人情報が流出したという。</p>
-      </article>
-
-      <article class="article">
-        <h3><a href="https://www.theverge.com/ai-artificial-intelligence/1061790/grammarly-expert-review-ai-lawsuit-settlement" target="_blank" rel="noopener">Grammarly settles lawsuit from authors over its AI ‘expert review’ feature</a></h3>
-        
-        <div class="source">The Verge · 12/22 22:54</div>
-        <p class="summary">Grammarly parent company Superhuman has agreed to pay $3 million to $3.5 million to settle a lawsuit over its "Expert Review" AI feature that used the names of Verge staff members and other experts without permission. Journalist Julia Angwin filed the class-action lawsuit earlier this year, alleging...</p>
-      </article>
-
-      <article class="article">
-        <h3><a href="https://arstechnica.com/space/2026/12/spacex-just-seized-the-holy-grail-of-rocketry-on-the-mudflats-of-south-texas/" target="_blank" rel="noopener">SpaceX just seized the "holy grail" of rocketry on the mudflats of South Texas</a></h3>
-        
-        <div class="source">Ars Technica · 12/22 22:30</div>
-        <p class="summary">It turns out the holy grail of rocketry is not jeweled and golden. It's silver and black.</p>
-      </article></div>
-        </section>
-
-        <section class="category" data-category=".NET・C#">
-          <h2>.NET・C# <span class="count">1</span></h2>
-          <div class="articles">
-      <article class="article">
-        <h3><a href="https://devblogs.microsoft.com/visualstudio/the-workaround-that-outlived-the-problem/" target="_blank" rel="noopener">The Workaround That Outlived the Problem</a></h3>
-        
-        <div class="source">Visual Studio Blog · 12/22 22:30</div>
-        <p class="summary">Open almost any codebase that has been in production for a few years, and you&#8217;ll probably find a comment like this one: // Temporary workaround. Remove once the connection issue is resolved. Nobody remembers who wrote it. Nobody is quite sure whether the connection issue was ever resolved. And...</p>
-      </article></div>
-        </section>
-
-        <section class="category" data-category="AI・機械学習">
-          <h2>AI・機械学習 <span class="count">3</span></h2>
-          <div class="articles">
-      <article class="article">
-        <h3><a href="https://openai.com/index/chatgpt-financial-services-updates" target="_blank" rel="noopener">The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra</a></h3>
-        
-        <div class="source">OpenAI Blog · 12/22 19:00</div>
-        <p class="summary">Explore the new ChatGPT for Financial Services with GPT-6.3 Astra: stronger financial reasoning, improved financial search, company screening tools, and expanded financial data.</p>
-      </article>
-
-      <article class="article">
-        <h3><a href="https://openai.com/index/openai-safety-cases-update" target="_blank" rel="noopener">An update on OpenAI’s approach to safety cases</a></h3>
-        
-        <div class="source">OpenAI Blog · 12/22 12:00</div>
-        <p class="summary">OpenAI uses safety cases to decide when to start or pause a training run. We explain how teams assess alignment, containment, and monitoring.</p>
-      </article>
-
-      <article class="article">
-        <h3><a href="https://www.technologyreview.com/2026/12/22/1151371/ai-science-5-existential-questions-answered/" target="_blank" rel="noopener">AI in science: 5 existential questions, answered</a></h3>
-        
-        <div class="source">MIT Technology Review - AI · 12/22 10:00</div>
-        <p class="summary">The first robot designed to perform scientific research all on its own was called Adam. Not exactly an android with a fig leaf, it had three mechanical arms, a centrifuge, and an AI brain loaded with scientific facts. Back in the mid-aughts, asked to study unknown facets of yeast genetics, Adam perf...</p>
-      </article></div>
-        </section>
-
-        <section class="category" data-category="Web開発・フロントエンド">
-          <h2>Web開発・フロントエンド <span class="count">2</span></h2>
-          <div class="articles">
-      <article class="article">
-        <h3><a href="https://css-tricks.com/newsletter/whats-important-24/" target="_blank" rel="noopener">What’s !important Newsletter #24</a></h3>
-        
-        <div class="source">CSS-Tricks · 12/22 15:29</div>
-        <p class="summary">This is it — the last issue of the year! Honestly, I’m surprised at the amount of CSS content out there at this time of year. Like the last issue, this one is absolutely packed. What a great way to close out 2026! What’s !important Newsletter #24 originally handwritten and published with love on CSS...</p>
-      </article>
-
-      <article class="article">
-        <h3><a href="https://smashingmagazine.com/2026/12/designing-ai-recommendations-users-can-own/" target="_blank" rel="noopener">Designing AI Recommendations Users Can Own</a></h3>
-        
-        <div class="source">Smashing Magazine · 12/22 13:00</div>
-        <p class="summary">AI recommendations work best when the interface gives people what they need to make informed decisions and take ownership of their next steps. This article introduces a five-question diagnostic that helps UX practitioners design decision support around evidence, assumptions, impacts, controls, and r...</p>
-      </article></div>
-        </section>
-    <div class="no-results" id="noResults" style="display:none;">該当する記事がありません</div>
+    <section class="category" data-category="ガジェット・一般テック">
+      <h2 style="color:#b45309">ガジェット・一般テック <span class="count">8件</span></h2>
+      <div class="articles">
+        <article class="article" id="a-d0593ec08052">
+          <h3><a href="https://www.theverge.com/tech/1061321/macbook-neo-vs-windows-laptops-acer-asus-hp-dell-lenovo-8gb-review" target="_blank" rel="noopener">I tested five of the latest MacBook Neo competitors — they’re surprisingly good</a></h3>
+          <p class="summary">Windows laptop makers have had most of the year to step up to the MacBook Neo, and the competition is finally here.</p>
+          <div class="source">The Verge · 12/23 22:30</div>
+          <details><summary>詳しく</summary><p>Windows laptop makers have had most of the year to step up to the MacBook Neo, and the competition is finally here. And most of them are actually good! When the Neo landed in March, the Windows laptops in its price range were mostly clunkers: cheap-feeling, plastic notebooks with crappy screens and ...</p></details>
+        </article>
+        <article class="article" id="a-02eb0f3542b5">
+          <h3><a href="https://www.theverge.com/tech/1060464/2026-wearables-surveillance-meta-smart-glasses-apple-watch-siri-recap" target="_blank" rel="noopener">The year wearables got creepy</a></h3>
+          <p class="summary">Meta&#x27;s Ray-Ban glasses entered 2026 with momentum.</p>
+          <div class="source">The Verge · 12/23 22:00</div>
+          <details><summary>詳しく</summary><p>Meta&#x27;s Ray-Ban glasses entered 2026 with momentum. There were new models, boasted-of sales figures, and more style options than you could count. But that momentum seemed to hit a halt just two months into the year, when The New York Times reported that Meta was mulling adding facial recognition to i...</p></details>
+        </article>
+        <article class="article" id="a-53b0ec34f62c">
+          <h3><a href="https://www.bbc.co.uk/news/articles/cq622mjrxxrdo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Anthropic AI agents could lie, cheat and bypass safety controls, says independent report</a></h3>
+          <p class="summary">Co-founder Sam McCandlish said on X that it was building stronger controls to stop rogue internal agents.</p>
+          <div class="source">BBC Technology · 12/23 21:36</div>
+        </article>
+        <article class="article" id="a-e27b5ad02846">
+          <h3><a href="https://www.theverge.com/tech/1061155/meta-glasslighting-privacy-bystander-facial-audio-redaction-smart-glasses" target="_blank" rel="noopener">Meta is glasslighting me on smart glasses privacy</a></h3>
+          <p class="summary">Last month, I got a strange email from Meta.</p>
+          <div class="source">The Verge · 12/23 21:30</div>
+          <details><summary>詳しく</summary><p>Last month, I got a strange email from Meta. A spokesperson, Thomas Richards, reached out to tell me the company for years had included a unique privacy feature on its smart glasses - one that should&#x27;ve eased fears from privacy advocates and concerned consumers. He said the feature automatically hid...</p></details>
+        </article>
+        <article class="article" id="a-ad00e5adf940">
+          <h3><a href="https://arstechnica.com/tech-policy/2026/12/trump-admin-cites-baaja-to-dismiss-washington-tribes-burial-grounds-lawsuit/" target="_blank" rel="noopener">Trump admin cites BAAJA to dismiss Washington tribe’s burial grounds lawsuit</a></h3>
+          <p class="summary">Lummi Nation filed case 7 months before law went into effect after telecom damaged remains, cultural resources on ancestral lands.</p>
+          <div class="source">Ars Technica · 12/23 21:00</div>
+        </article>
+        <article class="article" id="a-ab821978d06a">
+          <h3><a href="https://arstechnica.com/gaming/2026/12/ars-technicas-top-video-games-of-2026/" target="_blank" rel="noopener">Ars Technica&#x27;s top video games of 2026</a></h3>
+          <p class="summary">Wait, were there games released this year that weren&#x27;t GTA VI ?</p>
+          <div class="source">Ars Technica · 12/23 21:00</div>
+        </article>
+        <article class="article" id="a-80842a345d8b">
+          <h3><a href="https://www.theverge.com/features/1055139/no-human-in-the-loop" target="_blank" rel="noopener">No human in the loop</a></h3>
+          <p class="summary">Timeback is &quot;the single best product I&#x27;ve ever built, in four decades, by far.&quot; - Joe Liemandt, August 2025 interview with Colossus Imagine you are a newly enro…</p>
+          <div class="source">The Verge · 12/23 21:00</div>
+          <details><summary>詳しく</summary><p>Timeback is &quot;the single best product I&#x27;ve ever built, in four decades, by far.&quot; - Joe Liemandt, August 2025 interview with Colossus Imagine you are a newly enrolled elementary grade student at Alpha School, a school so allegedly advanced its owner claims it renders the current K-12 model obsolete. Y...</p></details>
+        </article>
+        <article class="article" id="a-74598437c993">
+          <h3><a href="https://www.theverge.com/gadgets/1061905/violet-phone-vibe-code-ai-apps-os" target="_blank" rel="noopener">This $99 phone has a vibe-codable OS</a></h3>
+          <p class="summary">Using AI to code your own custom apps is slowly taking off, and now there&#x27;s a phone that lets you vibe-code almost all of its software.</p>
+          <div class="source">The Verge · 12/23 19:39</div>
+          <details><summary>詳しく</summary><p>Using AI to code your own custom apps is slowly taking off, and now there&#x27;s a phone that lets you vibe-code almost all of its software. The $99 Violet Phone from Immortal Protocols is designed to offer an alternative to established operating systems like iOS, Android, and Linux, and instead ships wi...</p></details>
+        </article>
+      </div>
+    </section>
+    <section class="category" data-category="セキュリティ">
+      <h2 style="color:#b91c1c">セキュリティ <span class="count">8件</span></h2>
+      <div class="articles">
+        <article class="article" id="a-54918e5e83fd">
+          <h3><a href="https://www.schneier.com/blog/archives/2026/12/anthropics-offer-to-fund-biology-research.html" target="_blank" rel="noopener">Anthropic’s Offer to Fund Biology Research</a></h3>
+          <p class="summary">This essay was written with Barath Raghavan, and originally appeared in The Guardian .</p>
+          <div class="source">Schneier on Security · 12/23 21:01</div>
+          <details><summary>詳しく</summary><p>This essay was written with Barath Raghavan, and originally appeared in The Guardian . AI is coming for biology. Last week, Anthropic announced new possible breakthroughs in biology research, ones that might have been under our noses all along. By trawling through decades of research papers, genomic...</p></details>
+        </article>
+        <article class="article" id="a-778533415a50">
+          <h3><a href="https://isc.sans.edu/diary/rss/33650" target="_blank" rel="noopener">Wireshark&#x27;s Process Metadata Capture, (Wed, Dec 23rd)</a></h3>
+          <p class="summary">Wireshark has a new feature: process metadata capture.</p>
+          <div class="source">SANS Internet Storm Center · 12/23 17:24</div>
+        </article>
+        <article class="article" id="a-9e53e0d5a652">
+          <h3><a href="https://isc.sans.edu/diary/rss/33652" target="_blank" rel="noopener">ISC Stormcast For Wednesday, December 23rd, 2026 https://isc.sans.edu/podcastdetail/10230, (Wed, Dec 23rd)</a></h3>
+          <div class="source">SANS Internet Storm Center · 12/23 11:00</div>
+        </article>
+        <article class="article" id="a-7bc19fcf50e5">
+          <h3><a href="https://www.jpcert.or.jp/wr/2026/wr261223.html#1" target="_blank" rel="noopener">Google Chromeに複数の脆弱性</a></h3>
+          <div class="source">JPCERT/CC · 12/23 09:10</div>
+        </article>
+        <article class="article" id="a-9d8e999e0c41">
+          <h3><a href="https://www.jpcert.or.jp/wr/2026/wr261223.html#2" target="_blank" rel="noopener">複数のSonicWall製品に脆弱性</a></h3>
+          <div class="source">JPCERT/CC · 12/23 09:10</div>
+        </article>
+        <article class="article" id="a-e78bb5a6e878">
+          <h3><a href="https://www.jpcert.or.jp/wr/2026/wr261223.html#3" target="_blank" rel="noopener">ServiceNow AI Platformに複数の脆弱性</a></h3>
+          <div class="source">JPCERT/CC · 12/23 09:10</div>
+        </article>
+        <article class="article" id="a-d6bee6789976">
+          <h3><a href="https://www.jpcert.or.jp/wr/2026/wr261223.html#4" target="_blank" rel="noopener">WordPress用プラグインMeta Box AIOなどに不適切な権限管理の脆弱性</a></h3>
+          <div class="source">JPCERT/CC · 12/23 09:10</div>
+        </article>
+        <article class="article" id="a-87565d223e2c">
+          <h3><a href="https://www.jpcert.or.jp/wr/2026/wr261223.html#5" target="_blank" rel="noopener">ヤマハ製無線LANアクセスポイントに複数の脆弱性</a></h3>
+          <div class="source">JPCERT/CC · 12/23 09:10</div>
+        </article>
+      </div>
+    </section>
+    <section class="category" data-category=".NET・C#">
+      <h2 style="color:#0f766e">.NET・C# <span class="count">1件</span></h2>
+      <div class="articles">
+        <article class="article" id="a-5e644bc9244f">
+          <h3><a href="https://devblogs.microsoft.com/visualstudio/the-workaround-that-outlived-the-problem/" target="_blank" rel="noopener">The Workaround That Outlived the Problem</a></h3>
+          <p class="summary">Open almost any codebase that has been in production for a few years, and you’ll probably find a comment like this one: // Temporary workaround.</p>
+          <div class="source">Visual Studio Blog · 12/23 07:30</div>
+          <details><summary>詳しく</summary><p>Open almost any codebase that has been in production for a few years, and you’ll probably find a comment like this one: // Temporary workaround. Remove once the connection issue is resolved. Nobody remembers who wrote it. Nobody is quite sure whether the connection issue was ever resolved. And nobod...</p></details>
+        </article>
+      </div>
+    </section>
+    <section class="category" data-category="AI・機械学習">
+      <h2 style="color:#6d28d9">AI・機械学習 <span class="count">1件</span></h2>
+      <div class="articles">
+        <article class="article" id="a-84e64b8c45ed">
+          <h3><a href="https://openai.com/index/chatgpt-financial-services-updates" target="_blank" rel="noopener">The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra</a></h3>
+          <p class="summary">Explore the new ChatGPT for Financial Services with GPT-6.3 Astra: stronger financial reasoning, improved financial search, company screening tools, and expande…</p>
+          <div class="source">OpenAI Blog · 12/23 04:00</div>
+          <details><summary>詳しく</summary><p>Explore the new ChatGPT for Financial Services with GPT-6.3 Astra: stronger financial reasoning, improved financial search, company screening tools, and expanded financial data.</p></details>
+        </article>
+      </div>
+    </section>
+    <section class="category" data-category="Web開発・フロントエンド">
+      <h2 style="color:#0369a1">Web開発・フロントエンド <span class="count">1件</span></h2>
+      <div class="articles">
+        <article class="article" id="a-6f72830e40fa">
+          <h3><a href="https://css-tricks.com/newsletter/whats-important-24/" target="_blank" rel="noopener">What’s !important Newsletter #24</a></h3>
+          <p class="summary">This is it — the last issue of the year!</p>
+          <div class="source">CSS-Tricks · 12/23 00:29</div>
+          <details><summary>詳しく</summary><p>This is it — the last issue of the year! Honestly, I’m surprised at the amount of CSS content out there at this time of year. Like the last issue, this one is absolutely packed. What a great way to close out 2026! What’s !important Newsletter #24 originally handwritten and published with love on CSS...</p></details>
+        </article>
+      </div>
+    </section>
+    <div class="no-results hidden" id="noResults">該当する記事がありません</div>
     <footer>Powered by GitHub Actions + Claude API</footer>
   </div>
   <script>
     (function() {
       const searchInput = document.getElementById('searchInput');
       const noResults = document.getElementById('noResults');
+      const digest = document.getElementById('digest');
       const buttons = document.querySelectorAll('.filter-btn');
       const categories = document.querySelectorAll('.category');
       let activeFilter = 'all';
@@ -293,8 +251,7 @@
 
           cat.querySelectorAll('.article').forEach(art => {
             const text = art.textContent.toLowerCase();
-            const kwMatch = !keyword || text.includes(keyword);
-            const show = catMatch && kwMatch;
+            const show = catMatch && (!keyword || text.includes(keyword));
             art.classList.toggle('hidden', !show);
             if (show) catVisible++;
           });
@@ -303,13 +260,17 @@
           visibleCount += catVisible;
         });
 
-        noResults.style.display = visibleCount === 0 ? 'block' : 'none';
+        // 絞り込み中は、隠れた記事へのリンクを含むまとめも隠す
+        digest.classList.toggle('hidden', activeFilter !== 'all' || keyword !== '');
+        noResults.classList.toggle('hidden', visibleCount !== 0);
       }
 
       buttons.forEach(btn => {
         btn.addEventListener('click', () => {
-          buttons.forEach(b => b.classList.remove('active'));
-          btn.classList.add('active');
+          buttons.forEach(b => {
+            b.classList.toggle('active', b === btn);
+            b.setAttribute('aria-pressed', String(b === btn));
+          });
           activeFilter = btn.dataset.filter;
           applyFilter();
         });
