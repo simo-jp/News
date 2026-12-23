@@ -8,7 +8,7 @@ IT・テック関連ニュースを毎朝自動収集し、メールとWebサイ
 RSSフィード（20+ソース）
     ↓ feedparser で取得
 Pythonスクリプト（過去24時間・カテゴリごとに厳選）
-    ↓ Claude API で日本語要約（任意）
+    ↓ Claude API で一行要約・要点・「今日のポイント」を生成（任意）
 HTML生成
     ├── Gmail SMTP でメール送信
     └── GitHub Pages で公開（アーカイブ閲覧用）
@@ -52,7 +52,7 @@ git push -u origin main
 
 | キー | 用途 | 必須 |
 |---|---|---|
-| `ANTHROPIC_API_KEY` | AI要約用APIキー | 任意（未設定ならRSS要約のみ） |
+| `ANTHROPIC_API_KEY` | AI要約用APIキー | 任意（未設定だと日本語訳・一行要約・今日のポイントは出ず、RSSの概要のみ） |
 | `EMAIL_FROM` | 送信元Gmailアドレス | メール送信する場合 |
 | `EMAIL_TO` | 受信先メールアドレス | メール送信する場合 |
 | `EMAIL_APP_PASSWORD` | Gmailのアプリパスワード | メール送信する場合 |

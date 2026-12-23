@@ -7,6 +7,7 @@
 - メール送信（任意）
 """
 
+import html
 import os
 import re
 import sys
@@ -27,6 +28,9 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
+# 表示・日付の基準は日本時間（GitHub Actions の実行環境は UTC のため明示する）
+JST = timezone(timedelta(hours=9))
+
 
 @dataclass
 class Article:
@@ -38,7 +42,8 @@ class Article:
     source: str
     category: str
     category_name: str
-    ai_summary: Optional[str] = None
+    ai_summary: Optional[str] = None  # ひと目で読める一行要約
+    ai_points: list[str] = field(default_factory=list)  # 補足の箇条書き（最大3点）
     title_ja: Optional[str] = None
 
     @property
@@ -54,7 +59,24 @@ class Article:
     @property
     def display_title(self) -> str:
         """表示用タイトル（翻訳があれば翻訳版、なければ原題）"""
-        return self.title_ja or self.title
+        # JPCERT の "Weekly Report: " は全件に付くため、見出しの判別を妨げないよう省く
+        return self.title_ja or re.sub(r"^Weekly Report:\s*", "", self.title)
+
+    @property
+    def rss_summary(self) -> str:
+        """RSSの概要。タイトルの繰り返しでしかない場合は空にする"""
+        def normalize(text: str) -> str:
+            return re.sub(r"[\W_]+", "", text).lower()
+
+        body = normalize(self.summary)
+        return "" if body in normalize(self.title) else self.summary
+
+
+@dataclass
+class DigestItem:
+    """ページ冒頭「今日のポイント」の1項目"""
+    text: str
+    article: Article
 
 
 class NewsCollector:
@@ -109,7 +131,7 @@ class NewsCollector:
 
             articles.append(
                 Article(
-                    title=entry.get("title", "無題").strip(),
+                    title=html.unescape(entry.get("title", "無題")).strip(),
                     link=entry.get("link", ""),
                     summary=self._clean_summary(entry.get("summary", "")),
                     published=published,
@@ -130,10 +152,9 @@ class NewsCollector:
         return None
 
     @staticmethod
-    def _clean_summary(html: str, max_len: int = 300) -> str:
+    def _clean_summary(raw: str, max_len: int = 300) -> str:
         """HTMLタグを除去して要約を整える"""
-        import re
-        text = re.sub(r"<[^>]+>", "", html)
+        text = html.unescape(re.sub(r"<[^>]+>", " ", raw))
         text = re.sub(r"\s+", " ", text).strip()
         return text[:max_len] + ("..." if len(text) > max_len else "")
 
@@ -168,6 +189,7 @@ class AISummarizer:
                 if not summary:
                     raise ValueError("summary_ja が空")
                 article.ai_summary = summary
+                article.ai_points = self._clean_points(result.get("points_ja"))
                 if article.is_english:
                     title_ja = (result.get("title_ja") or "").strip()
                     if title_ja:
@@ -179,92 +201,163 @@ class AISummarizer:
         logger.info(f"AI要約結果: 成功{ok}件 / 失敗{fail}件")
 
     def _summarize_one(self, article: Article) -> dict:
-        """1記事を日本語で2-3文に要約。英語記事はタイトルも翻訳してJSONで返す"""
+        """1記事を「一行要約＋要点」に整理。英語記事はタイトルも翻訳してJSONで返す"""
+        title_rule, title_field = "", ""
         if article.is_english:
-            prompt = f"""以下の英語ニュース記事について、エンジニア向けに日本語で処理してください。
-1. title_ja: タイトルを自然な日本語に翻訳（固有名詞・製品名・技術用語は原語のまま可）
-2. summary_ja: 内容を2-3文で要約（技術的な要点を優先、結論から）
+            title_rule = (
+                "- title_ja: タイトルの自然な日本語訳。40字以内"
+                "（固有名詞・製品名・技術用語は原語のまま可）\n"
+            )
+            title_field = '"title_ja": "...", '
 
-以下のJSON形式のみで返答してください（マークダウン装飾やコードブロック、前置きは不要）:
-{{"title_ja": "...", "summary_ja": "..."}}
+        prompt = f"""以下のニュース記事を、エンジニアが一目で内容をつかめるように日本語で整理してください。
 
-タイトル: {article.title}
-内容: {article.summary}
-"""
-        else:
-            prompt = f"""以下のニュース記事を、エンジニア向けに日本語で2-3文にまとめてください。
-技術的な要点を優先し、結論から書いてください。
+{title_rule}- summary_ja: 「何が起きたか」の結論を60字以内の1文で。タイトルの言い換えではなく、情報を足す
+- points_ja: 補足の要点を最大3つ、各40字以内（影響・対象・必要な対応・数値を優先）
 
-以下のJSON形式のみで返答してください（マークダウン装飾やコードブロック、前置きは不要）:
-{{"summary_ja": "..."}}
+記事に書かれていないことは推測で補わず、書けることがなければ points_ja は [] にしてください。
+以下のJSON形式のみで返答してください（マークダウン装飾や前置きは不要）:
+{{{title_field}"summary_ja": "...", "points_ja": ["..."]}}
 
 タイトル: {article.title}
 内容: {article.summary}
 """
+        return self._ask_json(prompt, max_tokens=800)
+
+    def build_digest(self, articles: list[Article], max_items: int = 5) -> list[DigestItem]:
+        """全記事から特に重要なものを選び、「今日のポイント」を作る。失敗時は空リスト"""
+        if not self.enabled or not articles:
+            return []
+
+        listing = "\n".join(
+            f"{i}. [{a.category_name}] {a.display_title} / {a.ai_summary or a.rss_summary}"
+            for i, a in enumerate(articles)
+        )
+        prompt = f"""以下は今日のテックニュース一覧です。Web開発エンジニアが今日知っておくべきものを
+重要な順に最大{max_items}件選び、それぞれ45字以内の日本語1文で要点を書いてください。
+同じ話題は1件にまとめ、できるだけ複数のカテゴリから選んでください。
+一覧に書かれていないことは補わないでください。
+
+以下のJSON形式のみで返答してください（id は一覧の番号）:
+{{"items": [{{"id": 0, "text": "..."}}]}}
+
+{listing}
+"""
+        try:
+            items = self._ask_json(prompt, max_tokens=1000).get("items")
+            digest, used = [], set()
+            for item in items if isinstance(items, list) else []:
+                idx = item.get("id") if isinstance(item, dict) else None
+                text = str(item.get("text") or "").strip() if isinstance(item, dict) else ""
+                if type(idx) is int and 0 <= idx < len(articles) and idx not in used and text:
+                    used.add(idx)
+                    digest.append(DigestItem(text=text, article=articles[idx]))
+            return digest[:max_items]
+        except Exception as e:
+            logger.warning(f"今日のポイント生成失敗: {e}")
+            return []
+
+    def _ask_json(self, prompt: str, max_tokens: int) -> dict:
         response = self.client.messages.create(
             model="claude-haiku-4-5-20251001",
-            max_tokens=600,
+            max_tokens=max_tokens,
             messages=[{"role": "user", "content": prompt}],
         )
-        raw = response.content[0].text
-        return self._parse_json_response(raw)
+        return self._parse_json_response(response.content[0].text)
 
     @staticmethod
     def _parse_json_response(text: str) -> dict:
-        """Claudeの応答からJSONを抽出。失敗時はテキスト全体を要約として返すフォールバック付き"""
-        text = (text or "").strip()
-        # コードフェンスを除去
-        text = re.sub(r"^```(?:json)?\s*", "", text)
-        text = re.sub(r"\s*```$", "", text)
-        # 前後に説明文があっても最初の '{' から最後の '}' を取り出す
-        match = re.search(r"\{.*\}", text, re.DOTALL)
-        if match:
-            try:
-                data = json.loads(match.group(0))
-                if isinstance(data, dict) and data.get("summary_ja"):
-                    return data
-            except json.JSONDecodeError as e:
-                logger.debug(f"JSON parse failed, falling back to plain text: {e}")
-        # フォールバック: JSON抽出に失敗してもテキスト全体を要約として活用
-        # （英語記事の場合、タイトル翻訳は失われるが要約は救済される）
-        return {"summary_ja": text}
+        """Claudeの応答からJSONを抽出。前後の説明文やコードフェンスは無視する"""
+        match = re.search(r"\{.*\}", text or "", re.DOTALL)
+        if not match:
+            raise ValueError("応答にJSONが含まれていない")
+        data = json.loads(match.group(0))
+        if not isinstance(data, dict):
+            raise ValueError("応答がJSONオブジェクトではない")
+        return data
+
+    @staticmethod
+    def _clean_points(points) -> list[str]:
+        if not isinstance(points, list):
+            return []
+        return [p.strip() for p in points if isinstance(p, str) and p.strip()][:3]
 
 
 class HTMLRenderer:
     """HTMLレポート生成"""
 
-    def render(self, articles: list[Article], output_path: Path) -> None:
-        today = datetime.now().strftime("%Y年%m月%d日")
+    # カテゴリの識別色（config/feeds.yml のキーに対応）
+    CATEGORY_COLORS = {
+        "ai_ml": "#6d28d9",
+        "web_dev": "#0369a1",
+        "dotnet": "#0f766e",
+        "security": "#b91c1c",
+        "gadget_tech": "#b45309",
+    }
+    DEFAULT_COLOR = "#475569"
+
+    def render(
+        self,
+        articles: list[Article],
+        output_path: Path,
+        digest: Optional[list[DigestItem]] = None,
+    ) -> None:
+        now = datetime.now(JST)
+        today = f"{now:%Y年%m月%d日}（{'月火水木金土日'[now.weekday()]}）"
 
         # カテゴリごとにグルーピング
         grouped: dict[str, list[Article]] = {}
         for article in articles:
             grouped.setdefault(article.category_name, []).append(article)
 
-        html = self._build_html(today, grouped, len(articles))
+        page = self._build_html(today, grouped, len(articles), digest or [])
         output_path.parent.mkdir(parents=True, exist_ok=True)
-        output_path.write_text(html, encoding="utf-8")
+        output_path.write_text(page, encoding="utf-8")
         logger.info(f"HTML出力: {output_path}")
 
-    def _build_html(self, date_str: str, grouped: dict, total: int) -> str:
-        # カテゴリセクションを構築
+    def _color(self, article: Article) -> str:
+        return self.CATEGORY_COLORS.get(article.category, self.DEFAULT_COLOR)
+
+    def _render_digest(self, grouped: dict, digest: list[DigestItem]) -> str:
+        """冒頭のまとめ。AIの選定がなければ各カテゴリの最新記事を並べる"""
+        if digest:
+            heading = "今日のポイント"
+            rows = [(item.article, item.text) for item in digest]
+        else:
+            heading = "カテゴリ別の最新ニュース"
+            rows = [(arts[0], arts[0].display_title) for arts in grouped.values()]
+
+        items = "".join(
+            f'<li><a href="#a-{a.hash_id}">'
+            f'<span class="tag" style="color:{self._color(a)}">{html.escape(a.category_name)}</span>'
+            f'<span class="digest-text">{html.escape(text)}</span></a></li>'
+            for a, text in rows
+        )
+        return f"""<section class="digest" id="digest">
+      <h2>{heading}</h2>
+      <ol>{items}</ol>
+    </section>"""
+
+    def _build_html(
+        self, date_str: str, grouped: dict, total: int, digest: list[DigestItem]
+    ) -> str:
+        # カテゴリセクションとフィルターボタンを構築
         sections = []
+        filter_buttons = (
+            '<button class="filter-btn active" aria-pressed="true" data-filter="all">すべて</button>'
+        )
         for cat_name, articles in grouped.items():
-            items = "\n".join(self._render_article(a) for a in articles)
+            name = html.escape(cat_name)
+            items = "".join(self._render_article(a) for a in articles)
             sections.append(f"""
-        <section class="category" data-category="{cat_name}">
-          <h2>{cat_name} <span class="count">{len(articles)}</span></h2>
-          <div class="articles">{items}</div>
-        </section>""")
-
-        sections_html = "\n".join(sections)
-
-        # フィルターボタン（カテゴリ一覧）
-        filter_buttons = '<button class="filter-btn active" data-filter="all">すべて</button>'
-        for cat_name, articles in grouped.items():
+    <section class="category" data-category="{name}">
+      <h2 style="color:{self._color(articles[0])}">{name} <span class="count">{len(articles)}件</span></h2>
+      <div class="articles">{items}
+      </div>
+    </section>""")
             filter_buttons += (
-                f'<button class="filter-btn" data-filter="{cat_name}">'
-                f'{cat_name} <span class="count">{len(articles)}</span></button>'
+                f'<button class="filter-btn" aria-pressed="false" data-filter="{name}">'
+                f'{name} <span class="count">{len(articles)}</span></button>'
             )
 
         return f"""<!DOCTYPE html>
@@ -276,104 +369,109 @@ class HTMLRenderer:
   <style>
     * {{ box-sizing: border-box; margin: 0; padding: 0; }}
     body {{
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", sans-serif;
-      line-height: 1.7; color: #1a1a1a; background: #f5f7fa;
-      padding: 2rem 1rem;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif;
+      line-height: 1.6; color: #1f2937; background: #f4f5f7;
+      padding: 1.5rem 1rem; overflow-wrap: anywhere;
     }}
-    .container {{ max-width: 860px; margin: 0 auto; }}
+    a {{ color: inherit; text-decoration: none; }}
+    a:hover {{ text-decoration: underline; }}
+    a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible {{
+      outline: 2px solid #1d4ed8; outline-offset: 2px;
+    }}
+    .container {{ max-width: 1080px; margin: 0 auto; }}
     header {{
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-      color: white; padding: 2rem; border-radius: 12px; margin-bottom: 2rem;
+      display: flex; flex-wrap: wrap; align-items: baseline;
+      gap: 0.25rem 1rem; margin-bottom: 1rem;
     }}
-    header h1 {{ font-size: 1.8rem; margin-bottom: 0.5rem; }}
-    header .meta {{ opacity: 0.9; font-size: 0.95rem; }}
-    .category {{
-      background: white; border-radius: 12px; padding: 1.5rem 2rem;
-      margin-bottom: 1.5rem; box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    header h1 {{ font-size: 1.4rem; }}
+    header .meta {{ color: #4b5563; font-size: 0.95rem; }}
+
+    .digest {{
+      background: #1f2937; color: white; border-radius: 12px;
+      padding: 1.25rem 1.5rem; margin-bottom: 1rem;
     }}
-    .category h2 {{
-      font-size: 1.3rem; color: #2c3e50; padding-bottom: 0.75rem;
-      border-bottom: 2px solid #edf2f7; margin-bottom: 1rem;
-      display: flex; align-items: center; gap: 0.75rem;
+    .digest h2 {{ font-size: 1.1rem; margin-bottom: 0.5rem; }}
+    .digest ol {{ list-style: none; }}
+    .digest li + li {{ border-top: 1px solid #374151; }}
+    .digest a {{ display: flex; align-items: baseline; gap: 0.75rem; padding: 0.55rem 0; }}
+    .digest .tag {{
+      flex: 0 0 11.5rem; background: white; border-radius: 4px; text-align: center;
+      font-size: 0.75rem; font-weight: 700; padding: 0.1rem 0.5rem;
     }}
-    .count {{
-      background: #667eea; color: white; font-size: 0.75rem;
-      padding: 0.2rem 0.6rem; border-radius: 999px; font-weight: normal;
-    }}
-    .article {{ padding: 1rem 0; border-bottom: 1px solid #f0f0f0; }}
-    .article:last-child {{ border-bottom: none; }}
-    .article h3 {{ font-size: 1.05rem; margin-bottom: 0.4rem; }}
-    .article h3 a {{ color: #2c5282; text-decoration: none; }}
-    .article h3 a:hover {{ text-decoration: underline; }}
-    .article .source {{ font-size: 0.85rem; color: #718096; margin-bottom: 0.5rem; }}
-    .article .summary {{ font-size: 0.95rem; color: #4a5568; }}
-    .ai-badge {{
-      display: inline-block; background: #e6fffa; color: #234e52;
-      font-size: 0.7rem; padding: 0.1rem 0.4rem; border-radius: 4px;
-      margin-right: 0.4rem;
-    }}
-    .translated-badge {{
-      display: inline-block; background: #fef3c7; color: #78350f;
-      font-size: 0.7rem; padding: 0.1rem 0.4rem; border-radius: 4px;
-      margin-right: 0.4rem;
-    }}
-    .original-title {{
-      font-size: 0.8rem; color: #718096; margin-bottom: 0.3rem;
-      font-style: italic;
-    }}
-    footer {{ text-align: center; padding: 2rem 0; color: #718096; font-size: 0.85rem; }}
+    .digest-text {{ font-size: 1.05rem; font-weight: 600; }}
+
     .filter-bar {{
-      position: sticky; top: 0; z-index: 10;
-      background: rgba(245, 247, 250, 0.95); backdrop-filter: blur(8px);
-      padding: 1rem 0; margin: -1rem 0 1.5rem; border-bottom: 1px solid #e2e8f0;
+      position: sticky; top: 0; z-index: 10; background: #f4f5f7;
+      display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center;
+      padding: 0.75rem 0; margin-bottom: 0.75rem;
     }}
     .filter-search {{
-      width: 100%; padding: 0.6rem 1rem; font-size: 0.95rem;
-      border: 1px solid #cbd5e0; border-radius: 8px; margin-bottom: 0.75rem;
-      background: white;
+      flex: 1 1 160px; min-width: 0; padding: 0.45rem 0.9rem; font-size: 1rem;
+      border: 1px solid #9ca3af; border-radius: 8px; background: white;
     }}
-    .filter-search:focus {{ outline: none; border-color: #667eea; }}
-    .filter-buttons {{ display: flex; flex-wrap: wrap; gap: 0.5rem; }}
+    .filter-buttons {{ display: flex; flex-wrap: wrap; gap: 0.4rem; }}
     .filter-btn {{
-      padding: 0.4rem 0.9rem; font-size: 0.85rem; cursor: pointer;
-      background: white; border: 1px solid #cbd5e0; border-radius: 999px;
-      color: #4a5568; display: inline-flex; align-items: center; gap: 0.4rem;
-      transition: all 0.15s;
+      padding: 0.4rem 0.8rem; font: inherit; font-size: 0.85rem; cursor: pointer;
+      background: white; border: 1px solid #d1d5db; border-radius: 999px;
+      color: #374151; white-space: nowrap;
     }}
-    .filter-btn:hover {{ border-color: #667eea; color: #667eea; }}
-    .filter-btn.active {{
-      background: #667eea; border-color: #667eea; color: white;
+    .filter-btn:hover {{ border-color: #1f2937; }}
+    .filter-btn.active {{ background: #1f2937; border-color: #1f2937; color: white; }}
+
+    .category {{ margin-bottom: 2rem; }}
+    .category h2 {{ font-size: 1.15rem; margin-bottom: 0.6rem; }}
+    .category h2 .count {{ color: #4b5563; font-size: 0.85rem; font-weight: normal; }}
+    .articles {{
+      display: grid; gap: 0.75rem;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
     }}
-    .filter-btn.active .count {{ background: rgba(255,255,255,0.3); }}
-    .filter-btn .count {{
-      background: #edf2f7; color: inherit; font-size: 0.7rem;
-      padding: 0.1rem 0.5rem; border-radius: 999px;
+    .article {{
+      background: white; border: 1px solid #e5e7eb; border-radius: 10px;
+      padding: 0.9rem 1.1rem; scroll-margin-top: 8rem;
     }}
-    .no-results {{
-      text-align: center; padding: 3rem 1rem; color: #718096;
-      background: white; border-radius: 12px;
+    .article:target {{ border-color: #1d4ed8; box-shadow: 0 0 0 2px #bfdbfe; }}
+    .article h3 {{ font-size: 1.05rem; line-height: 1.45; }}
+    .article .summary {{ margin-top: 0.35rem; font-size: 0.95rem; color: #374151; }}
+    .article .source {{ margin-top: 0.4rem; font-size: 0.8rem; color: #6b7280; }}
+    .article details {{ margin-top: 0.4rem; font-size: 0.9rem; color: #374151; }}
+    .article details summary {{ cursor: pointer; color: #1d4ed8; font-size: 0.85rem; }}
+    .article details ul {{ padding-left: 1.2rem; margin-top: 0.3rem; }}
+    .article details p {{ margin-top: 0.3rem; }}
+    .original-title {{ font-size: 0.8rem; color: #6b7280; }}
+
+    .no-results {{ text-align: center; padding: 3rem 1rem; color: #4b5563; }}
+    footer {{ text-align: center; padding: 1rem 0; color: #6b7280; font-size: 0.85rem; }}
+    .hidden {{ display: none; }}
+    @media (max-width: 640px) {{
+      .digest {{ padding: 1rem; }}
+      .digest a {{ display: block; }}
+      .digest .tag {{ display: inline-block; }}
+      .digest-text {{ display: block; margin-top: 0.2rem; font-size: 1rem; }}
+      .filter-search {{ flex-basis: 100%; }}
+      .filter-buttons {{ flex-wrap: nowrap; overflow-x: auto; max-width: 100%; padding: 3px; }}
     }}
-    .category.hidden, .article.hidden {{ display: none; }}
   </style>
 </head>
 <body>
   <div class="container">
     <header>
-      <h1>📰 Tech News Daily</h1>
-      <div class="meta">{date_str} / 全{total}件</div>
+      <h1>Tech News Daily</h1>
+      <div class="meta">{date_str} 全{total}件</div>
     </header>
+    {self._render_digest(grouped, digest)}
     <div class="filter-bar">
-      <input type="search" class="filter-search" id="searchInput" placeholder="🔍 タイトル・要約・配信元で検索...">
       <div class="filter-buttons">{filter_buttons}</div>
+      <input type="search" class="filter-search" id="searchInput" aria-label="記事を検索" placeholder="タイトル・要約・配信元で検索">
     </div>
-    {sections_html}
-    <div class="no-results" id="noResults" style="display:none;">該当する記事がありません</div>
+    {"".join(sections)}
+    <div class="no-results hidden" id="noResults">該当する記事がありません</div>
     <footer>Powered by GitHub Actions + Claude API</footer>
   </div>
   <script>
     (function() {{
       const searchInput = document.getElementById('searchInput');
       const noResults = document.getElementById('noResults');
+      const digest = document.getElementById('digest');
       const buttons = document.querySelectorAll('.filter-btn');
       const categories = document.querySelectorAll('.category');
       let activeFilter = 'all';
@@ -389,8 +487,7 @@ class HTMLRenderer:
 
           cat.querySelectorAll('.article').forEach(art => {{
             const text = art.textContent.toLowerCase();
-            const kwMatch = !keyword || text.includes(keyword);
-            const show = catMatch && kwMatch;
+            const show = catMatch && (!keyword || text.includes(keyword));
             art.classList.toggle('hidden', !show);
             if (show) catVisible++;
           }});
@@ -399,13 +496,17 @@ class HTMLRenderer:
           visibleCount += catVisible;
         }});
 
-        noResults.style.display = visibleCount === 0 ? 'block' : 'none';
+        // 絞り込み中は、隠れた記事へのリンクを含むまとめも隠す
+        digest.classList.toggle('hidden', activeFilter !== 'all' || keyword !== '');
+        noResults.classList.toggle('hidden', visibleCount !== 0);
       }}
 
       buttons.forEach(btn => {{
         btn.addEventListener('click', () => {{
-          buttons.forEach(b => b.classList.remove('active'));
-          btn.classList.add('active');
+          buttons.forEach(b => {{
+            b.classList.toggle('active', b === btn);
+            b.setAttribute('aria-pressed', String(b === btn));
+          }});
           activeFilter = btn.dataset.filter;
           applyFilter();
         }});
@@ -418,29 +519,40 @@ class HTMLRenderer:
 </html>"""
 
     @staticmethod
-    def _render_article(a: Article) -> str:
-        summary_html = ""
+    def _shorten(text: str) -> str:
+        """RSSの概要を先頭の1文（長ければ途中まで）に縮める"""
+        first = re.split(r"(?<=。)|(?<=[.!?])\s", text, maxsplit=1)[0]
+        # 日本語は1文字あたりの情報量が多いため、英語より短く切る
+        limit = 80 if re.search(r"[\u3040-\u30ff\u3400-\u9fff]", first) else 160
+        return first if len(first) <= limit else first[:limit].rstrip() + "…"
+
+    def _render_article(self, a: Article) -> str:
+        # 常に見える一行と、開いたときだけ見える詳細に分ける
+        detail, detail_label = "", "詳しく"
         if a.ai_summary:
-            summary_html = f'<p class="summary"><span class="ai-badge">AI要約</span>{a.ai_summary}</p>'
-        elif a.summary:
-            summary_html = f'<p class="summary">{a.summary}</p>'
-
-        # 翻訳がある場合は日本語タイトルをメインに、原題を副題として表示
-        original_title_html = ""
+            lead = a.ai_summary
+            detail = "".join(f"<li>{html.escape(p)}</li>" for p in a.ai_points)
+            detail = f"<ul>{detail}</ul>" if detail else ""
+        else:
+            lead = self._shorten(a.rss_summary)
+            if lead != a.rss_summary:
+                detail = f"<p>{html.escape(a.rss_summary)}</p>"
         if a.title_ja:
-            original_title_html = (
-                f'<div class="original-title"><span class="translated-badge">翻訳</span>'
-                f'原題: {a.title}</div>'
-            )
+            detail_label = "詳しく" if detail else "原題を見る"
+            detail += f'<p class="original-title">原題: {html.escape(a.title)}</p>'
 
-        time_str = a.published.astimezone().strftime("%m/%d %H:%M")
+        summary_html = f'\n          <p class="summary">{html.escape(lead)}</p>' if lead else ""
+        detail_html = (
+            f"\n          <details><summary>{detail_label}</summary>{detail}</details>" if detail else ""
+        )
+        # RSS由来のリンクは http(s) 以外（javascript: など）を無効にする
+        link = html.escape(a.link) if a.link.startswith(("http://", "https://")) else "#"
+        time_str = a.published.astimezone(JST).strftime("%m/%d %H:%M")
         return f"""
-      <article class="article">
-        <h3><a href="{a.link}" target="_blank" rel="noopener">{a.display_title}</a></h3>
-        {original_title_html}
-        <div class="source">{a.source} · {time_str}</div>
-        {summary_html}
-      </article>"""
+        <article class="article" id="a-{a.hash_id}">
+          <h3><a href="{link}" target="_blank" rel="noopener">{html.escape(a.display_title)}</a></h3>{summary_html}
+          <div class="source">{html.escape(a.source)} · {time_str}</div>{detail_html}
+        </article>"""
 
 
 def main():
@@ -456,15 +568,17 @@ def main():
         sys.exit(0)
 
     # 2. AI要約（APIキーがある場合のみ）
+    digest: list[DigestItem] = []
     if collector.settings.get("enable_ai_summary", False):
         summarizer = AISummarizer()
         summarizer.summarize_batch(articles)
+        digest = summarizer.build_digest(articles)
 
     # 3. HTML出力
-    today = datetime.now().strftime("%Y-%m-%d")
+    today = datetime.now(JST).strftime("%Y-%m-%d")
     renderer = HTMLRenderer()
-    renderer.render(articles, Path(f"docs/index.html"))
-    renderer.render(articles, Path(f"docs/archive/{today}.html"))
+    renderer.render(articles, Path("docs/index.html"), digest)
+    renderer.render(articles, Path(f"docs/archive/{today}.html"), digest)
 
     logger.info("=== 完了 ===")
 
