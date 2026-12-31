@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tech News Daily - 2026年12月31日（木）</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif;
+      line-height: 1.6; color: #1f2937; background: #f4f5f7;
+      padding: 1.5rem 1rem; overflow-wrap: anywhere;
+    }
+    a { color: inherit; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible {
+      outline: 2px solid #1d4ed8; outline-offset: 2px;
+    }
+    .container { max-width: 1080px; margin: 0 auto; }
+    header {
+      display: flex; flex-wrap: wrap; align-items: baseline;
+      gap: 0.25rem 1rem; margin-bottom: 1rem;
+    }
+    header h1 { font-size: 1.4rem; }
+    header .meta { color: #4b5563; font-size: 0.95rem; }
+
+    .digest {
+      background: #1f2937; color: white; border-radius: 12px;
+      padding: 1.25rem 1.5rem; margin-bottom: 1rem;
+    }
+    .digest h2 { font-size: 1.1rem; margin-bottom: 0.5rem; }
+    .digest ol { list-style: none; }
+    .digest li + li { border-top: 1px solid #374151; }
+    .digest a { display: flex; align-items: baseline; gap: 0.75rem; padding: 0.55rem 0; }
+    .digest .tag {
+      flex: 0 0 11.5rem; background: white; border-radius: 4px; text-align: center;
+      font-size: 0.75rem; font-weight: 700; padding: 0.1rem 0.5rem;
+    }
+    .digest-text { font-size: 1.05rem; font-weight: 600; }
+
+    .filter-bar {
+      position: sticky; top: 0; z-index: 10; background: #f4f5f7;
+      display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center;
+      padding: 0.75rem 0; margin-bottom: 0.75rem;
+    }
+    .filter-search {
+      flex: 1 1 160px; min-width: 0; padding: 0.45rem 0.9rem; font-size: 1rem;
+      border: 1px solid #9ca3af; border-radius: 8px; background: white;
+    }
+    .filter-buttons { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .filter-btn {
+      padding: 0.4rem 0.8rem; font: inherit; font-size: 0.85rem; cursor: pointer;
+      background: white; border: 1px solid #d1d5db; border-radius: 999px;
+      color: #374151; white-space: nowrap;
+    }
+    .filter-btn:hover { border-color: #1f2937; }
+    .filter-btn.active { background: #1f2937; border-color: #1f2937; color: white; }
+
+    .category { margin-bottom: 2rem; }
+    .category h2 { font-size: 1.15rem; margin-bottom: 0.6rem; }
+    .category h2 .count { color: #4b5563; font-size: 0.85rem; font-weight: normal; }
+    .articles {
+      display: grid; gap: 0.75rem;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
+    }
+    .article {
+      background: white; border: 1px solid #e5e7eb; border-radius: 10px;
+      padding: 0.9rem 1.1rem; scroll-margin-top: 8rem;
+    }
+    .article:target { border-color: #1d4ed8; box-shadow: 0 0 0 2px #bfdbfe; }
+    .article h3 { font-size: 1.05rem; line-height: 1.45; }
+    .article .summary { margin-top: 0.35rem; font-size: 0.95rem; color: #374151; }
+    .article .source { margin-top: 0.4rem; font-size: 0.8rem; color: #6b7280; }
+    .article details { margin-top: 0.4rem; font-size: 0.9rem; color: #374151; }
+    .article details summary { cursor: pointer; color: #1d4ed8; font-size: 0.85rem; }
+    .article details ul { padding-left: 1.2rem; margin-top: 0.3rem; }
+    .article details p { margin-top: 0.3rem; }
+    .original-title { font-size: 0.8rem; color: #6b7280; }
+
+    .no-results { text-align: center; padding: 3rem 1rem; color: #4b5563; }
+    footer { text-align: center; padding: 1rem 0; color: #6b7280; font-size: 0.85rem; }
+    .hidden { display: none; }
+    @media (max-width: 640px) {
+      .digest { padding: 1rem; }
+      .digest a { display: block; }
+      .digest .tag { display: inline-block; }
+      .digest-text { display: block; margin-top: 0.2rem; font-size: 1rem; }
+      .filter-search { flex-basis: 100%; }
+      .filter-buttons { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; padding: 3px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Tech News Daily</h1>
+      <div class="meta">2026年12月31日（木） 全9件</div>
+    </header>
+    <section class="digest" id="digest">
+      <h2>カテゴリ別の最新ニュース</h2>
+      <ol><li><a href="#a-372dd1287151"><span class="tag" style="color:#b45309">ガジェット・一般テック</span><span class="digest-text">Australian supermarket giant Woolworths says cyber-attack cost it $647m</span></a></li><li><a href="#a-d40a0a0f8358"><span class="tag" style="color:#b91c1c">セキュリティ</span><span class="digest-text">People Remember how you Make them Feel, (Wed, Dec 30th)</span></a></li></ol>
+    </section>
+    <div class="filter-bar">
+      <div class="filter-buttons"><button class="filter-btn active" aria-pressed="true" data-filter="all">すべて</button><button class="filter-btn" aria-pressed="false" data-filter="ガジェット・一般テック">ガジェット・一般テック <span class="count">8</span></button><button class="filter-btn" aria-pressed="false" data-filter="セキュリティ">セキュリティ <span class="count">1</span></button></div>
+      <input type="search" class="filter-search" id="searchInput" aria-label="記事を検索" placeholder="タイトル・要約・配信元で検索">
+    </div>
+    
+    <section class="category" data-category="ガジェット・一般テック">
+      <h2 style="color:#b45309">ガジェット・一般テック <span class="count">8件</span></h2>
+      <div class="articles">
+        <article class="article" id="a-372dd1287151">
+          <h3><a href="https://www.bbc.co.uk/news/articles/cm933gg8dwl2o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Australian supermarket giant Woolworths says cyber-attack cost it $647m</a></h3>
+          <p class="summary">The retailer shut down its website earlier this month after hackers gained access to its systems.</p>
+          <div class="source">BBC Technology · 12/31 10:52</div>
+        </article>
+        <article class="article" id="a-aa122ed05695">
+          <h3><a href="https://www.itmedia.co.jp/news/article/2612/31/2000004474/" target="_blank" rel="noopener">PC作業でAIを開いて打ち込む手間、ボタンと声で減らせるか　Gensparkの新デバイスを試す</a></h3>
+          <p class="summary">スマホなら口元に寄せるだけの音声入力も、PCではそうもいかない。</p>
+          <div class="source">ITmedia NEWS · 12/31 10:00</div>
+          <details><summary>詳しく</summary><p>スマホなら口元に寄せるだけの音声入力も、PCではそうもいかない。そこで欲しくなるのが、5つのボタンとマイクを備えた「SecondBrain VoicePad」だ。声でAIに仕事を頼み、選んだ英文をその場で訳し、会議も議事録にする。便利な機能が多すぎて、今度はボタンが足りない。発売前のサンプルを、背後で動く「Genspark」のサービスごと試した。</p></details>
+        </article>
+        <article class="article" id="a-0c42668784d2">
+          <h3><a href="https://www.theverge.com/policy/1063798/epa-web-archive-delay" target="_blank" rel="noopener">The EPA won’t pull the plug on its online archive just yet</a></h3>
+          <p class="summary">After initially setting a December 31st deadline to shutter its searchable web archive , the Environmental Protection Agency (EPA) now says it&#x27;s going to keep t…</p>
+          <div class="source">The Verge · 12/31 07:59</div>
+          <details><summary>詳しく</summary><p>After initially setting a December 31st deadline to shutter its searchable web archive , the Environmental Protection Agency (EPA) now says it&#x27;s going to keep the repository of tens of thousands of historical records alive for now. Dozens of health and environmental groups opposed plans to retire th...</p></details>
+        </article>
+        <article class="article" id="a-d0944746807a">
+          <h3><a href="https://arstechnica.com/science/2026/12/do-drummers-face-higher-death-risk-an-analysis-of-the-spinal-tap-curse/" target="_blank" rel="noopener">Do drummers face higher death risk? An analysis of the Spinal Tap curse</a></h3>
+          <p class="summary">&quot;Dozens of people spontaneously combust each year; it&#x27;s just not widely reported.&quot;</p>
+          <div class="source">Ars Technica · 12/31 06:07</div>
+        </article>
+        <article class="article" id="a-bea2e16e5e8e">
+          <h3><a href="https://arstechnica.com/science/2026/12/the-trump-administration-doesnt-have-a-science-policy-it-has-four/" target="_blank" rel="noopener">The Trump Administration doesn&#x27;t have a science policy; it has four</a></h3>
+          <p class="summary">The administration&#x27;s approach to science is even more confused than it needs to be.</p>
+          <div class="source">Ars Technica · 12/31 05:12</div>
+        </article>
+        <article class="article" id="a-c3e0d90a4e3d">
+          <h3><a href="https://www.theverge.com/news/1063637/death-bets-prediction-market-law" target="_blank" rel="noopener">Trump signs ban on prediction market gambling involving war and death</a></h3>
+          <p class="summary">On Tuesday night, the White House announced that the president has signed new legislation widening the bans on what contracts Commodity Futures Trading Commissi…</p>
+          <div class="source">The Verge · 12/31 03:25</div>
+          <details><summary>詳しく</summary><p>On Tuesday night, the White House announced that the president has signed new legislation widening the bans on what contracts Commodity Futures Trading Commission (CFTC)-registered prediction markets like Kalshi and Polymarket can offer. The CFTC had the power to block wagers on activities determine...</p></details>
+        </article>
+        <article class="article" id="a-d7dd80a06b95">
+          <h3><a href="https://www.bbc.co.uk/news/articles/cwm22x8rrjvgo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Snapchat owner agrees to pay up to $500m in US child safety settlement</a></h3>
+          <p class="summary">The firm said it would introduce features such as daily screen-time limits to teens in some US states.</p>
+          <div class="source">BBC Technology · 12/31 03:02</div>
+        </article>
+        <article class="article" id="a-a03ba5a3dcde">
+          <h3><a href="https://www.bbc.co.uk/news/articles/c6877pgrel7jo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Meta AI boss apologises for using slur and calling humans &#x27;stupid&#x27; in leaked audio</a></h3>
+          <p class="summary">Alexandr Wang apologised for his language and said his comments had been taken &quot;out of context&quot;.</p>
+          <div class="source">BBC Technology · 12/31 00:32</div>
+        </article>
+      </div>
+    </section>
+    <section class="category" data-category="セキュリティ">
+      <h2 style="color:#b91c1c">セキュリティ <span class="count">1件</span></h2>
+      <div class="articles">
+        <article class="article" id="a-d40a0a0f8358">
+          <h3><a href="https://isc.sans.edu/diary/rss/33662" target="_blank" rel="noopener">People Remember how you Make them Feel, (Wed, Dec 30th)</a></h3>
+          <p class="summary">All Human, No AI (yes spellcheck)...</p>
+          <div class="source">SANS Internet Storm Center · 12/31 00:45</div>
+          <details><summary>詳しく</summary><p>All Human, No AI (yes spellcheck)... It has been a sincere privilege Dr J!</p></details>
+        </article>
+      </div>
+    </section>
+    <div class="no-results hidden" id="noResults">該当する記事がありません</div>
+    <footer>Powered by GitHub Actions + Claude API</footer>
+  </div>
+  <script>
+    (function() {
+      const searchInput = document.getElementById('searchInput');
+      const noResults = document.getElementById('noResults');
+      const digest = document.getElementById('digest');
+      const buttons = document.querySelectorAll('.filter-btn');
+      const categories = document.querySelectorAll('.category');
+      let activeFilter = 'all';
+
+      function applyFilter() {
+        const keyword = searchInput.value.trim().toLowerCase();
+        let visibleCount = 0;
+
+        categories.forEach(cat => {
+          const catName = cat.dataset.category;
+          const catMatch = activeFilter === 'all' || activeFilter === catName;
+          let catVisible = 0;
+
+          cat.querySelectorAll('.article').forEach(art => {
+            const text = art.textContent.toLowerCase();
+            const show = catMatch && (!keyword || text.includes(keyword));
+            art.classList.toggle('hidden', !show);
+            if (show) catVisible++;
+          });
+
+          cat.classList.toggle('hidden', catVisible === 0);
+          visibleCount += catVisible;
+        });
+
+        // 絞り込み中は、隠れた記事へのリンクを含むまとめも隠す
+        digest.classList.toggle('hidden', activeFilter !== 'all' || keyword !== '');
+        noResults.classList.toggle('hidden', visibleCount !== 0);
+      }
+
+      buttons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          buttons.forEach(b => {
+            b.classList.toggle('active', b === btn);
+            b.setAttribute('aria-pressed', String(b === btn));
+          });
+          activeFilter = btn.dataset.filter;
+          applyFilter();
+        });
+      });
+
+      searchInput.addEventListener('input', applyFilter);
+    })();
+  </script>
+</body>
+</html>
