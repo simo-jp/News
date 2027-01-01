@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tech News Daily - 2027年01月01日（金）</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif;
+      line-height: 1.6; color: #1f2937; background: #f4f5f7;
+      padding: 1.5rem 1rem; overflow-wrap: anywhere;
+    }
+    a { color: inherit; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible {
+      outline: 2px solid #1d4ed8; outline-offset: 2px;
+    }
+    .container { max-width: 1080px; margin: 0 auto; }
+    header {
+      display: flex; flex-wrap: wrap; align-items: baseline;
+      gap: 0.25rem 1rem; margin-bottom: 1rem;
+    }
+    header h1 { font-size: 1.4rem; }
+    header .meta { color: #4b5563; font-size: 0.95rem; }
+
+    .digest {
+      background: #1f2937; color: white; border-radius: 12px;
+      padding: 1.25rem 1.5rem; margin-bottom: 1rem;
+    }
+    .digest h2 { font-size: 1.1rem; margin-bottom: 0.5rem; }
+    .digest ol { list-style: none; }
+    .digest li + li { border-top: 1px solid #374151; }
+    .digest a { display: flex; align-items: baseline; gap: 0.75rem; padding: 0.55rem 0; }
+    .digest .tag {
+      flex: 0 0 11.5rem; background: white; border-radius: 4px; text-align: center;
+      font-size: 0.75rem; font-weight: 700; padding: 0.1rem 0.5rem;
+    }
+    .digest-text { font-size: 1.05rem; font-weight: 600; }
+
+    .filter-bar {
+      position: sticky; top: 0; z-index: 10; background: #f4f5f7;
+      display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center;
+      padding: 0.75rem 0; margin-bottom: 0.75rem;
+    }
+    .filter-search {
+      flex: 1 1 160px; min-width: 0; padding: 0.45rem 0.9rem; font-size: 1rem;
+      border: 1px solid #9ca3af; border-radius: 8px; background: white;
+    }
+    .filter-buttons { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .filter-btn {
+      padding: 0.4rem 0.8rem; font: inherit; font-size: 0.85rem; cursor: pointer;
+      background: white; border: 1px solid #d1d5db; border-radius: 999px;
+      color: #374151; white-space: nowrap;
+    }
+    .filter-btn:hover { border-color: #1f2937; }
+    .filter-btn.active { background: #1f2937; border-color: #1f2937; color: white; }
+
+    .category { margin-bottom: 2rem; }
+    .category h2 { font-size: 1.15rem; margin-bottom: 0.6rem; }
+    .category h2 .count { color: #4b5563; font-size: 0.85rem; font-weight: normal; }
+    .articles {
+      display: grid; gap: 0.75rem;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
+    }
+    .article {
+      background: white; border: 1px solid #e5e7eb; border-radius: 10px;
+      padding: 0.9rem 1.1rem; scroll-margin-top: 8rem;
+    }
+    .article:target { border-color: #1d4ed8; box-shadow: 0 0 0 2px #bfdbfe; }
+    .article h3 { font-size: 1.05rem; line-height: 1.45; }
+    .article .summary { margin-top: 0.35rem; font-size: 0.95rem; color: #374151; }
+    .article .source { margin-top: 0.4rem; font-size: 0.8rem; color: #6b7280; }
+    .article details { margin-top: 0.4rem; font-size: 0.9rem; color: #374151; }
+    .article details summary { cursor: pointer; color: #1d4ed8; font-size: 0.85rem; }
+    .article details ul { padding-left: 1.2rem; margin-top: 0.3rem; }
+    .article details p { margin-top: 0.3rem; }
+    .original-title { font-size: 0.8rem; color: #6b7280; }
+
+    .no-results { text-align: center; padding: 3rem 1rem; color: #4b5563; }
+    footer { text-align: center; padding: 1rem 0; color: #6b7280; font-size: 0.85rem; }
+    .hidden { display: none; }
+    @media (max-width: 640px) {
+      .digest { padding: 1rem; }
+      .digest a { display: block; }
+      .digest .tag { display: inline-block; }
+      .digest-text { display: block; margin-top: 0.2rem; font-size: 1rem; }
+      .filter-search { flex-basis: 100%; }
+      .filter-buttons { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; padding: 3px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Tech News Daily</h1>
+      <div class="meta">2027年01月01日（金） 全10件</div>
+    </header>
+    <section class="digest" id="digest">
+      <h2>カテゴリ別の最新ニュース</h2>
+      <ol><li><a href="#a-6192c17ea5f7"><span class="tag" style="color:#b45309">ガジェット・一般テック</span><span class="digest-text">What made California storms bad enough to postpone the Rose Parade</span></a></li><li><a href="#a-548b5a1b3a28"><span class="tag" style="color:#b91c1c">セキュリティ</span><span class="digest-text">Dutch Court Bans Meta Smart Glasses</span></a></li></ol>
+    </section>
+    <div class="filter-bar">
+      <div class="filter-buttons"><button class="filter-btn active" aria-pressed="true" data-filter="all">すべて</button><button class="filter-btn" aria-pressed="false" data-filter="ガジェット・一般テック">ガジェット・一般テック <span class="count">8</span></button><button class="filter-btn" aria-pressed="false" data-filter="セキュリティ">セキュリティ <span class="count">2</span></button></div>
+      <input type="search" class="filter-search" id="searchInput" aria-label="記事を検索" placeholder="タイトル・要約・配信元で検索">
+    </div>
+    
+    <section class="category" data-category="ガジェット・一般テック">
+      <h2 style="color:#b45309">ガジェット・一般テック <span class="count">8件</span></h2>
+      <div class="articles">
+        <article class="article" id="a-6192c17ea5f7">
+          <h3><a href="https://www.theverge.com/news/1063877/california-storms-el-nino-rose-parade-new-year" target="_blank" rel="noopener">What made California storms bad enough to postpone the Rose Parade</a></h3>
+          <p class="summary">California is reeling from unrelenting rain with a series of storms battering the state through New Years&#x27; Day.</p>
+          <div class="source">The Verge · 01/01 04:24</div>
+          <details><summary>詳しく</summary><p>California is reeling from unrelenting rain with a series of storms battering the state through New Years&#x27; Day. With the National Weather Service (NWS) forecasting &quot;extreme rainfall amounts potentially bring[ing] life-threathening flash flooding for coastal southern California,&quot; officials have postp...</p></details>
+        </article>
+        <article class="article" id="a-37f4d622a15c">
+          <h3><a href="https://arstechnica.com/science/2026/12/amazons-indigenous-breads-thought-to-be-a-fungus-were-actually-bread/" target="_blank" rel="noopener">Amazon&#x27;s “indigenous breads,” thought to be a fungus, were actually bread</a></h3>
+          <p class="summary">Misidentified as fungus, humans apparently prepared them and stored them in the soil.</p>
+          <div class="source">Ars Technica · 12/31 22:00</div>
+        </article>
+        <article class="article" id="a-506c81d47683">
+          <h3><a href="https://www.theverge.com/tech/1063368/art-2026-best" target="_blank" rel="noopener">2026: a year in art on The Verge</a></h3>
+          <p class="summary">2026 has been the year of the great data center backlash, the 50th anniversary of Apple, pervert glasses, Mayor Mamdani, and seemingly new AI shake-ups and nons…</p>
+          <div class="source">The Verge · 12/31 22:00</div>
+          <details><summary>詳しく</summary><p>2026 has been the year of the great data center backlash, the 50th anniversary of Apple, pervert glasses, Mayor Mamdani, and seemingly new AI shake-ups and nonsense every day. We collaborated across The Verge to create a 3D-printed Gadsden snake for a story about 3D-printed guns, and we ate and enjo...</p></details>
+        </article>
+        <article class="article" id="a-088ddffe4a6e">
+          <h3><a href="https://arstechnica.com/cars/2026/12/the-best-cars-ars-technica-drove-in-2026/" target="_blank" rel="noopener">The best cars Ars Technica drove in 2026</a></h3>
+          <p class="summary">Here are the vehicles that pushed our buttons this year—in a good way.</p>
+          <div class="source">Ars Technica · 12/31 21:00</div>
+        </article>
+        <article class="article" id="a-9b43c2f9ab7a">
+          <h3><a href="https://www.theverge.com/report/1057753/ai-tech-data-center-influence-energy-electricity-grids" target="_blank" rel="noopener">2026’s biggest power play</a></h3>
+          <p class="summary">At the start of the year, Meta&#x27;s new AI data center in rural Louisiana was expected to consume triple the amount of electricity annually that the City of New Or…</p>
+          <div class="source">The Verge · 12/31 21:00</div>
+          <details><summary>詳しく</summary><p>At the start of the year, Meta&#x27;s new AI data center in rural Louisiana was expected to consume triple the amount of electricity annually that the City of New Orleans uses. Local utility Entergy intended to build three new gas plants to meet the energy demands of the $27 billion project. These plans ...</p></details>
+        </article>
+        <article class="article" id="a-078cfe70aaf2">
+          <h3><a href="https://www.theverge.com/transportation/1062000/mercedes-amg-gt-55-sounds-like-a-v8-shifts-like-a-supercar-and-burns-zero-gas" target="_blank" rel="noopener">Mercedes-AMG GT 55 sounds like a V8, shifts like a supercar, and burns zero gas</a></h3>
+          <p class="summary">At Formula 1&#x27;s Circuit of the Americas track in Austin, Texas, the 2027 Mercedes-AMG GT 55 4-Door Coupe throbs with the unmistakable menace of AMG&#x27;s famous 4.0-…</p>
+          <div class="source">The Verge · 12/31 21:00</div>
+          <details><summary>詳しく</summary><p>At Formula 1&#x27;s Circuit of the Americas track in Austin, Texas, the 2027 Mercedes-AMG GT 55 4-Door Coupe throbs with the unmistakable menace of AMG&#x27;s famous 4.0-liter V8. Dialed into its rear-wheel-drive Drift Mode, the Mercedes launches from a start line, laying down stripes of spent rubber like it&#x27;...</p></details>
+        </article>
+        <article class="article" id="a-24ba0c8e390d">
+          <h3><a href="https://www.bbc.co.uk/news/articles/cr622xg3x9z9o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Trump signs legislation to ban Chinese cars from US market</a></h3>
+          <p class="summary">The measure, one of the biggest motor industry actions by Washington in decades, follows concerns about national security and jobs.</p>
+          <div class="source">BBC Technology · 12/31 16:20</div>
+        </article>
+        <article class="article" id="a-8c7fd3377bc1">
+          <h3><a href="https://www.itmedia.co.jp/news/article/2612/31/2000004461/" target="_blank" rel="noopener">ChatGPT vs. Google検索──どっちで調べるのが学習効果が高い？　8日間の実験で検証した研究</a></h3>
+          <p class="summary">米ジョージア工科大学やミシガン大学などに所属する研究者らが発表した論文「Learning by Chatting?</p>
+          <div class="source">ITmedia NEWS · 12/31 12:00</div>
+          <details><summary>詳しく</summary><p>米ジョージア工科大学やミシガン大学などに所属する研究者らが発表した論文「Learning by Chatting? Investigating the Impact of Generative AI on Information Seeking and Learning」は、AIチャットbotと検索エンジンではどちらが学習効果が高いかを検証した研究報告だ。</p></details>
+        </article>
+      </div>
+    </section>
+    <section class="category" data-category="セキュリティ">
+      <h2 style="color:#b91c1c">セキュリティ <span class="count">2件</span></h2>
+      <div class="articles">
+        <article class="article" id="a-548b5a1b3a28">
+          <h3><a href="https://www.schneier.com/blog/archives/2026/12/dutch-court-bans-meta-smart-glasses.html" target="_blank" rel="noopener">Dutch Court Bans Meta Smart Glasses</a></h3>
+          <p class="summary">A Dutch court banned Meta’s smart glasses in Netherlands on privacy grounds.</p>
+          <div class="source">Schneier on Security · 01/01 02:03</div>
+        </article>
+        <article class="article" id="a-3ba7285120f7">
+          <h3><a href="https://isc.sans.edu/diary/rss/33664" target="_blank" rel="noopener">SANS Wouldn&#x27;t Fire Me, So I Fired Myself, (Thu, Dec 31st)</a></h3>
+          <p class="summary">As I announced a few weeks ago on the podcast, my tenure as Director of the Internet Storm Center and Dean of Research for the SANS.edu college will end at the…</p>
+          <div class="source">SANS Internet Storm Center · 12/31 21:39</div>
+          <details><summary>詳しく</summary><p>As I announced a few weeks ago on the podcast, my tenure as Director of the Internet Storm Center and Dean of Research for the SANS.edu college will end at the end of the year. I would like to take a moment to explain why and how the Internet Storm Center will move forward.</p></details>
+        </article>
+      </div>
+    </section>
+    <div class="no-results hidden" id="noResults">該当する記事がありません</div>
+    <footer>Powered by GitHub Actions + Claude API</footer>
+  </div>
+  <script>
+    (function() {
+      const searchInput = document.getElementById('searchInput');
+      const noResults = document.getElementById('noResults');
+      const digest = document.getElementById('digest');
+      const buttons = document.querySelectorAll('.filter-btn');
+      const categories = document.querySelectorAll('.category');
+      let activeFilter = 'all';
+
+      function applyFilter() {
+        const keyword = searchInput.value.trim().toLowerCase();
+        let visibleCount = 0;
+
+        categories.forEach(cat => {
+          const catName = cat.dataset.category;
+          const catMatch = activeFilter === 'all' || activeFilter === catName;
+          let catVisible = 0;
+
+          cat.querySelectorAll('.article').forEach(art => {
+            const text = art.textContent.toLowerCase();
+            const show = catMatch && (!keyword || text.includes(keyword));
+            art.classList.toggle('hidden', !show);
+            if (show) catVisible++;
+          });
+
+          cat.classList.toggle('hidden', catVisible === 0);
+          visibleCount += catVisible;
+        });
+
+        // 絞り込み中は、隠れた記事へのリンクを含むまとめも隠す
+        digest.classList.toggle('hidden', activeFilter !== 'all' || keyword !== '');
+        noResults.classList.toggle('hidden', visibleCount !== 0);
+      }
+
+      buttons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          buttons.forEach(b => {
+            b.classList.toggle('active', b === btn);
+            b.setAttribute('aria-pressed', String(b === btn));
+          });
+          activeFilter = btn.dataset.filter;
+          applyFilter();
+        });
+      });
+
+      searchInput.addEventListener('input', applyFilter);
+    })();
+  </script>
+</body>
+</html>
