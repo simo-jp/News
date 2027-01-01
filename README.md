@@ -23,6 +23,7 @@ HTML生成
 | .NET・C# | .NET Blog, ASP.NET Blog, Visual Studio Blog, Zenn |
 | セキュリティ | The Hacker News, Krebs, JPCERT, IPA |
 | ガジェット・テック | The Verge, TechCrunch, ITmedia, Engadget |
+| 日経新聞・テクノロジー | 日経新聞（非公式RSS。見出しとリンクのみ） |
 
 ソースは `config/feeds.yml` で自由に追加・削除できる。
 
