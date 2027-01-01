@@ -78,14 +78,6 @@ categories:
       - name: "ITmedia NEWS"
         url: "https://rss.itmedia.co.jp/rss/2.0/news_bursts.xml"
 
-  nikkei:
-    name: "日経新聞・テクノロジー"
-    feeds:
-      # 日経電子版の公式RSSは見つからないため、見出しとリンクを配信する非公式フィード（wor.jp）を使う。
-      # 第三者の運営なので、予告なく止まる可能性がある
-      - name: "日経新聞"
-        url: "https://assets.wor.jp/rss/rdf/nikkei/technology.rdf"
-
 # 収集設定
 settings:
   # 過去何時間以内の記事を対象とするか
@@ -93,6 +85,6 @@ settings:
   # 各カテゴリごとの最大記事数
   max_articles_per_category: 8
   # 全体での最大記事数
-  max_articles_total: 48
+  max_articles_total: 40
   # AIによる要約を有効にするか
   enable_ai_summary: true
