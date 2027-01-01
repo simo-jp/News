@@ -293,6 +293,7 @@ class HTMLRenderer:
         "dotnet": "#0f766e",
         "security": "#b91c1c",
         "gadget_tech": "#b45309",
+        "nikkei": "#1e40af",
     }
     DEFAULT_COLOR = "#475569"
 
