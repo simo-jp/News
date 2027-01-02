@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tech News Daily - 2027年01月02日（土）</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif;
+      line-height: 1.6; color: #1f2937; background: #f4f5f7;
+      padding: 1.5rem 1rem; overflow-wrap: anywhere;
+    }
+    a { color: inherit; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible {
+      outline: 2px solid #1d4ed8; outline-offset: 2px;
+    }
+    .container { max-width: 1080px; margin: 0 auto; }
+    header {
+      display: flex; flex-wrap: wrap; align-items: baseline;
+      gap: 0.25rem 1rem; margin-bottom: 1rem;
+    }
+    header h1 { font-size: 1.4rem; }
+    header .meta { color: #4b5563; font-size: 0.95rem; }
+
+    .digest {
+      background: #1f2937; color: white; border-radius: 12px;
+      padding: 1.25rem 1.5rem; margin-bottom: 1rem;
+    }
+    .digest h2 { font-size: 1.1rem; margin-bottom: 0.5rem; }
+    .digest ol { list-style: none; }
+    .digest li + li { border-top: 1px solid #374151; }
+    .digest a { display: flex; align-items: baseline; gap: 0.75rem; padding: 0.55rem 0; }
+    .digest .tag {
+      flex: 0 0 11.5rem; background: white; border-radius: 4px; text-align: center;
+      font-size: 0.75rem; font-weight: 700; padding: 0.1rem 0.5rem;
+    }
+    .digest-text { font-size: 1.05rem; font-weight: 600; }
+
+    .filter-bar {
+      position: sticky; top: 0; z-index: 10; background: #f4f5f7;
+      display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center;
+      padding: 0.75rem 0; margin-bottom: 0.75rem;
+    }
+    .filter-search {
+      flex: 1 1 160px; min-width: 0; padding: 0.45rem 0.9rem; font-size: 1rem;
+      border: 1px solid #9ca3af; border-radius: 8px; background: white;
+    }
+    .filter-buttons { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .filter-btn {
+      padding: 0.4rem 0.8rem; font: inherit; font-size: 0.85rem; cursor: pointer;
+      background: white; border: 1px solid #d1d5db; border-radius: 999px;
+      color: #374151; white-space: nowrap;
+    }
+    .filter-btn:hover { border-color: #1f2937; }
+    .filter-btn.active { background: #1f2937; border-color: #1f2937; color: white; }
+
+    .category { margin-bottom: 2rem; }
+    .category h2 { font-size: 1.15rem; margin-bottom: 0.6rem; }
+    .category h2 .count { color: #4b5563; font-size: 0.85rem; font-weight: normal; }
+    .articles {
+      display: grid; gap: 0.75rem;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
+    }
+    .article {
+      background: white; border: 1px solid #e5e7eb; border-radius: 10px;
+      padding: 0.9rem 1.1rem; scroll-margin-top: 8rem;
+    }
+    .article:target { border-color: #1d4ed8; box-shadow: 0 0 0 2px #bfdbfe; }
+    .article h3 { font-size: 1.05rem; line-height: 1.45; }
+    .article .summary { margin-top: 0.35rem; font-size: 0.95rem; color: #374151; }
+    .article .source { margin-top: 0.4rem; font-size: 0.8rem; color: #6b7280; }
+    .article details { margin-top: 0.4rem; font-size: 0.9rem; color: #374151; }
+    .article details summary { cursor: pointer; color: #1d4ed8; font-size: 0.85rem; }
+    .article details ul { padding-left: 1.2rem; margin-top: 0.3rem; }
+    .article details p { margin-top: 0.3rem; }
+    .original-title { font-size: 0.8rem; color: #6b7280; }
+
+    .no-results { text-align: center; padding: 3rem 1rem; color: #4b5563; }
+    footer { text-align: center; padding: 1rem 0; color: #6b7280; font-size: 0.85rem; }
+    .hidden { display: none; }
+    @media (max-width: 640px) {
+      .digest { padding: 1rem; }
+      .digest a { display: block; }
+      .digest .tag { display: inline-block; }
+      .digest-text { display: block; margin-top: 0.2rem; font-size: 1rem; }
+      .filter-search { flex-basis: 100%; }
+      .filter-buttons { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; padding: 3px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Tech News Daily</h1>
+      <div class="meta">2027年01月02日（土） 全10件</div>
+    </header>
+    <section class="digest" id="digest">
+      <h2>カテゴリ別の最新ニュース</h2>
+      <ol><li><a href="#a-6d833017e917"><span class="tag" style="color:#b45309">ガジェット・一般テック</span><span class="digest-text">プログラミングも野球も未経験、それでもAIで戦略を立案　「東大野球部」学生アナリスト組織運営の工夫</span></a></li><li><a href="#a-07a1aac69cf5"><span class="tag" style="color:#b91c1c">セキュリティ</span><span class="digest-text">Friday Squid Blogging: New Information on Prehistoric Squid Ancestors</span></a></li></ol>
+    </section>
+    <div class="filter-bar">
+      <div class="filter-buttons"><button class="filter-btn active" aria-pressed="true" data-filter="all">すべて</button><button class="filter-btn" aria-pressed="false" data-filter="ガジェット・一般テック">ガジェット・一般テック <span class="count">8</span></button><button class="filter-btn" aria-pressed="false" data-filter="セキュリティ">セキュリティ <span class="count">2</span></button></div>
+      <input type="search" class="filter-search" id="searchInput" aria-label="記事を検索" placeholder="タイトル・要約・配信元で検索">
+    </div>
+    
+    <section class="category" data-category="ガジェット・一般テック">
+      <h2 style="color:#b45309">ガジェット・一般テック <span class="count">8件</span></h2>
+      <div class="articles">
+        <article class="article" id="a-6d833017e917">
+          <h3><a href="https://www.itmedia.co.jp/news/article/2701/02/2000004289/" target="_blank" rel="noopener">プログラミングも野球も未経験、それでもAIで戦略を立案　「東大野球部」学生アナリスト組織運営の工夫</a></h3>
+          <p class="summary">東京六大学野球で長く最下位に甘んじている、東京大学野球部。</p>
+          <div class="source">ITmedia NEWS · 01/02 08:00</div>
+          <details><summary>詳しく</summary><p>東京六大学野球で長く最下位に甘んじている、東京大学野球部。首脳陣や選手たちとは別に、2020年からアナリスト組織を立ち上げ、AIなどを駆使しながらデータ分析や戦略の立案を行っている。2027年度のチームから新設された役職「チーフアナリスト」に就いた、3年生の榎 祥吾さんに組織運営の裏側を聞いた。</p></details>
+        </article>
+        <article class="article" id="a-2d96de29792e">
+          <h3><a href="https://www.theverge.com/tech/1064085/plaud-data-breach-december-2026-ai-recorder" target="_blank" rel="noopener">Plaud says a hacker may have accessed your private recordings and conversations</a></h3>
+          <p class="summary">Has someone ever recorded you with a Plaud AI voice recorder?</p>
+          <div class="source">The Verge · 01/02 06:08</div>
+          <details><summary>詳しく</summary><p>Has someone ever recorded you with a Plaud AI voice recorder? It&#x27;s possible that a hacker now has a complete recording, transcription, and / or AI summary of things you said. Plaud just announced a data breach, one where a hacker actually accessed the data. Plaud is one of the most popular brands of...</p></details>
+        </article>
+        <article class="article" id="a-1ef5880f7e30">
+          <h3><a href="https://arstechnica.com/science/2027/01/exotic-quantum-vortexes-can-be-modeled-with-soap-bubbles/" target="_blank" rel="noopener">Exotic quantum vortexes can be modeled with soap bubbles</a></h3>
+          <p class="summary">Math describing a soap solution flowing past an obstacle matches quantum behavior.</p>
+          <div class="source">Ars Technica · 01/02 04:01</div>
+        </article>
+        <article class="article" id="a-d291f4189e3d">
+          <h3><a href="https://www.theverge.com/tech/1063999/google-pixel-11-price-hike" target="_blank" rel="noopener">Google raises Pixel 11 prices by up to $350</a></h3>
+          <p class="summary">Google has raised prices across its Pixel 11 lineup, with the 512GB model going from $1,019 to $1,099, as spotted earlier by Tom&#x27;s Guide and Droid Life.</p>
+          <div class="source">The Verge · 01/02 03:03</div>
+          <details><summary>詳しく</summary><p>Google has raised prices across its Pixel 11 lineup, with the 512GB model going from $1,019 to $1,099, as spotted earlier by Tom&#x27;s Guide and Droid Life. The price increases impact the Pixel 11 Pro models the most, as the price of the base Pixel 11 Pro with 256GB of storage has jumped from $1,099 […]</p></details>
+        </article>
+        <article class="article" id="a-bbd357a7cb16">
+          <h3><a href="https://arstechnica.com/science/2027/01/bacterial-debris-can-reset-cells-internal-clocks/" target="_blank" rel="noopener">Bacterial debris can reset cells&#x27; internal clocks</a></h3>
+          <p class="summary">Different cells respond differently, and we don&#x27;t know what mediates the effect.</p>
+          <div class="source">Ars Technica · 01/02 02:01</div>
+        </article>
+        <article class="article" id="a-521b6952a348">
+          <h3><a href="https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift" target="_blank" rel="noopener">Anthropic says it ‘unintentionally’ sent chat and location data to a third party</a></h3>
+          <p class="summary">Anthropic said it &quot;unintentionally&quot; sent Claude chat titles and location data to the third-party fraud prevention platform, Sift, for more than two years.</p>
+          <div class="source">The Verge · 01/02 01:56</div>
+          <details><summary>詳しく</summary><p>Anthropic said it &quot;unintentionally&quot; sent Claude chat titles and location data to the third-party fraud prevention platform, Sift, for more than two years. In an update on Friday, Anthropic wrote that &quot;Sift doesn&#x27;t need all this data, and we shouldn&#x27;t have sent it,&quot; as reported earlier by Axios and B...</p></details>
+        </article>
+        <article class="article" id="a-c0447bc9f030">
+          <h3><a href="https://arstechnica.com/science/2027/01/meet-the-nsas-top-secret-hidden-figures-the-queens-of-code/" target="_blank" rel="noopener">Meet the NSA&#x27;s top secret hidden figures: the Queens of Code</a></h3>
+          <p class="summary">Eileen Buckholtz&#x27;s new book tells the stories of NSA&#x27;s computing women from the &#x27;60s, &#x27;70s, and &#x27;80s</p>
+          <div class="source">Ars Technica · 01/02 01:21</div>
+        </article>
+        <article class="article" id="a-55f08428af80">
+          <h3><a href="https://arstechnica.com/culture/2027/01/disney-rings-in-the-new-year-with-full-trailer-for-ahsoka-s2/" target="_blank" rel="noopener">Disney rings in the new year with full trailer for Ahsoka S2</a></h3>
+          <p class="summary">&quot;I had a vision.</p>
+          <div class="source">Ars Technica · 01/01 23:11</div>
+          <details><summary>詳しく</summary><p>&quot;I had a vision. I saw gods, wars, and the dark side.&quot;</p></details>
+        </article>
+      </div>
+    </section>
+    <section class="category" data-category="セキュリティ">
+      <h2 style="color:#b91c1c">セキュリティ <span class="count">2件</span></h2>
+      <div class="articles">
+        <article class="article" id="a-07a1aac69cf5">
+          <h3><a href="https://www.schneier.com/blog/archives/2027/01/friday-squid-blogging-new-information-on-prehistoric-squid-ancestors.html" target="_blank" rel="noopener">Friday Squid Blogging: New Information on Prehistoric Squid Ancestors</a></h3>
+          <p class="summary">Interesting article.</p>
+          <div class="source">Schneier on Security · 01/02 07:01</div>
+          <details><summary>詳しく</summary><p>Interesting article. As usual, you can also use this squid post to talk about the security stories in the news that I haven’t covered. Blog moderation policy.</p></details>
+        </article>
+        <article class="article" id="a-d5cd30c998c3">
+          <h3><a href="https://isc.sans.edu/diary/rss/33666" target="_blank" rel="noopener">Another site impersonating a legitimate software company to distribute malware, (Fri, Jan 1st)</a></h3>
+          <p class="summary">Introduction</p>
+          <div class="source">SANS Internet Storm Center · 01/01 22:20</div>
+        </article>
+      </div>
+    </section>
+    <div class="no-results hidden" id="noResults">該当する記事がありません</div>
+    <footer>Powered by GitHub Actions + Claude API</footer>
+  </div>
+  <script>
+    (function() {
+      const searchInput = document.getElementById('searchInput');
+      const noResults = document.getElementById('noResults');
+      const digest = document.getElementById('digest');
+      const buttons = document.querySelectorAll('.filter-btn');
+      const categories = document.querySelectorAll('.category');
+      let activeFilter = 'all';
+
+      function applyFilter() {
+        const keyword = searchInput.value.trim().toLowerCase();
+        let visibleCount = 0;
+
+        categories.forEach(cat => {
+          const catName = cat.dataset.category;
+          const catMatch = activeFilter === 'all' || activeFilter === catName;
+          let catVisible = 0;
+
+          cat.querySelectorAll('.article').forEach(art => {
+            const text = art.textContent.toLowerCase();
+            const show = catMatch && (!keyword || text.includes(keyword));
+            art.classList.toggle('hidden', !show);
+            if (show) catVisible++;
+          });
+
+          cat.classList.toggle('hidden', catVisible === 0);
+          visibleCount += catVisible;
+        });
+
+        // 絞り込み中は、隠れた記事へのリンクを含むまとめも隠す
+        digest.classList.toggle('hidden', activeFilter !== 'all' || keyword !== '');
+        noResults.classList.toggle('hidden', visibleCount !== 0);
+      }
+
+      buttons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          buttons.forEach(b => {
+            b.classList.toggle('active', b === btn);
+            b.setAttribute('aria-pressed', String(b === btn));
+          });
+          activeFilter = btn.dataset.filter;
+          applyFilter();
+        });
+      });
+
+      searchInput.addEventListener('input', applyFilter);
+    })();
+  </script>
+</body>
+</html>
